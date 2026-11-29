@@ -199,7 +199,7 @@
                       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
                       <span class="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
                     </span>
-                    <span data-i18n="hero_badge">Версия 1.0 уже доступна</span>
+                    <span data-i18n="hero_badge">Версия 1.1 уже доступна</span>
                 </div>
                 
                 <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-8 leading-[1.15]">
@@ -225,7 +225,7 @@
             </div>
         </section>
 
-        <!-- Скриншоты (Стеклянная галерея 2x3) -->
+        <!-- Скриншоты (Стеклянная галерея) -->
         <section id="screenshots" class="container mx-auto px-6 py-24">
             <div class="text-center mb-20 reveal">
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-6" data-i18n="screens_title">Интуитивный интерфейс</h2>
@@ -314,15 +314,31 @@
                     </div>
                 </div>
 
-                <!-- Скриншот 6: image5.png -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.3)] hover:border-blue-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 500ms;" onclick="openModal('image5.png', translations[currentLang]['card6_title'])">
+                <!-- Скриншот 6: image6.png (Очистка) -->
+                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(16,185,129,0.3)] hover:border-emerald-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 500ms;" onclick="openModal('image6.png', translations[currentLang]['card6_title'])">
                     <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
                         <div class="flex gap-2">
                             <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
                             <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
                             <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
                         </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card6_title">WinTune — Характеристики (Информация о системе и ПК)</div>
+                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card6_title">WinTune — Очистка (Удаление кэша, временных файлов и WinSxS)</div>
+                    </div>
+                    <img src="image6.png" alt="WinTune Cleanup" class="w-full h-auto block rounded-b-xl object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
+                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
+                    </div>
+                </div>
+
+                <!-- Скриншот 7: image5.png -->
+                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.3)] hover:border-blue-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 600ms;" onclick="openModal('image5.png', translations[currentLang]['card7_title'])">
+                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+                        </div>
+                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card7_title">WinTune — Характеристики (Информация о системе и ПК)</div>
                     </div>
                     <img src="image5.png" alt="WinTune System Specifications" class="w-full h-auto block rounded-b-xl object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
@@ -340,7 +356,7 @@
                 <p class="text-slate-400 text-lg max-w-2xl mx-auto" data-i18n="features_subtitle">Максимум скорости и контроля над Windows 11 без риска для системы.</p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
                 <!-- Карточка 1 -->
                 <div class="glass-card feature-card reveal rounded-2xl p-8 relative overflow-hidden group">
                     <div class="absolute -top-10 -right-10 w-32 h-32 bg-violet-500/20 rounded-full blur-2xl group-hover:bg-violet-500/30 transition-colors duration-500"></div>
@@ -380,6 +396,16 @@
                     <h3 class="text-xl font-bold text-white mb-3" data-i18n="feat_4_title">Чистая система без хлама</h3>
                     <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat_4_desc">Безопасно отключаем ненужные компоненты (Xbox Live, печать, факс) и показываем полную сводку о вашем железе.</p>
                 </div>
+
+                <!-- Карточка 5 -->
+                <div class="glass-card feature-card reveal rounded-2xl p-8 relative overflow-hidden group" style="transition-delay: 400ms;">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 rounded-full blur-2xl group-hover:bg-cyan-500/30 transition-colors duration-500"></div>
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6 text-cyan-400 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="feat_5_title">Глубокая очистка в один клик</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat_5_desc">Освобождайте гигабайты места без риска: удаляйте кэш браузеров (Chrome, Edge, Яндекс), Discord, Steam, шейдеры NVIDIA/AMD, временные файлы и устаревшие обновления WinSxS.</p>
+                </div>
             </div>
         </section>
     </main>
@@ -391,7 +417,7 @@
                 <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
                     <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
-                <span class="text-lg font-bold text-slate-300">WinTune <span class="text-sm font-normal text-slate-500 ml-1">v1.0</span></span>
+                <span class="text-lg font-bold text-slate-300">WinTune <span class="text-sm font-normal text-slate-500 ml-1">v1.1</span></span>
             </div>
             
             <div class="text-sm text-slate-500 text-center md:text-left" data-i18n="footer_text">
@@ -439,7 +465,7 @@
                 nav_features: "Возможности",
                 nav_screenshots: "Интерфейс",
                 header_download: "Скачать",
-                hero_badge: "Версия 1.0 уже доступна",
+                hero_badge: "Версия 1.1 уже доступна",
                 hero_title_1: "WinTune —",
                 hero_title_2: "Ультимативная оптимизация",
                 hero_title_3: "Windows 11",
@@ -452,7 +478,8 @@
                 card3_title: "WinTune — Универсальное (Система и Телеметрия софта)",
                 card4_title: "WinTune — Универсальное (Конфиденциальность и Диски)",
                 card5_title: "WinTune — Сеть (Настройка параметров адаптера)",
-                card6_title: "WinTune — Характеристики (Информация о системе и ПК)",
+                card6_title: "WinTune — Очистка (Удаление кэша, временных файлов и WinSxS)",
+                card7_title: "WinTune — Характеристики (Информация о системе и ПК)",
                 screens_open_btn: "Открыть скриншот",
                 features_title: "Почему выбирают WinTune?",
                 features_subtitle: "Максимум скорости и контроля над Windows 11 без риска для системы.",
@@ -464,6 +491,8 @@
                 feat_3_desc: "Возвращаем классическое контекстное меню, привычный проводник и убираем визуальный шум одним кликом.",
                 feat_4_title: "Чистая система без хлама",
                 feat_4_desc: "Безопасно отключаем ненужные компоненты (Xbox Live, печать, факс) и показываем полную сводку о вашем железе.",
+                feat_5_title: "Глубокая очистка в один клик",
+                feat_5_desc: "Освобождайте гигабайты места без риска: удаляйте кэш браузеров (Chrome, Edge, Яндекс), Discord, Steam, шейдеры NVIDIA/AMD, временные файлы и устаревшие обновления WinSxS.",
                 footer_text: "© 2024 WinTune. Разработано для Windows 11. Все права защищены.",
                 toast_title: "WinTune скоро выйдет!",
                 toast_desc: "🚀 WinTune сейчас находится на финальной стадии разработки! Мы дорабатываем функции для вашей безопасности. Программа будет доступна для скачивания совсем скоро. Спасибо за ваш интерес!",
@@ -473,7 +502,7 @@
                 nav_features: "Features",
                 nav_screenshots: "Interface",
                 header_download: "Download",
-                hero_badge: "Version 1.0 is now available",
+                hero_badge: "Version 1.1 is now available",
                 hero_title_1: "WinTune —",
                 hero_title_2: "Ultimate Optimization",
                 hero_title_3: "Windows 11",
@@ -486,7 +515,8 @@
                 card3_title: "WinTune — Universal (System & Software Telemetry)",
                 card4_title: "WinTune — Universal (Privacy & Drives)",
                 card5_title: "WinTune — Network (Adapter Settings)",
-                card6_title: "WinTune — Specifications (System & PC Info)",
+                card6_title: "WinTune — Cleanup (Cache, temporary files & WinSxS)",
+                card7_title: "WinTune — Specifications (System & PC Info)",
                 screens_open_btn: "Open screenshot",
                 features_title: "Why choose WinTune?",
                 features_subtitle: "Maximum speed and control over Windows 11 without risking your system.",
@@ -498,6 +528,8 @@
                 feat_3_desc: "Restore the classic context menu, familiar File Explorer, and remove visual clutter in one click.",
                 feat_4_title: "Clean system without clutter",
                 feat_4_desc: "Safely disable unnecessary components (Xbox Live, Printing, Fax) and get a full summary of your hardware.",
+                feat_5_title: "Deep cleanup in one click",
+                feat_5_desc: "Free up gigabytes of space safely: clean browser caches (Chrome, Edge, Yandex), Discord, Steam, NVIDIA/AMD shaders, temporary files and outdated WinSxS updates.",
                 footer_text: "© 2024 WinTune. Designed for Windows 11. All rights reserved.",
                 toast_title: "WinTune is coming soon!",
                 toast_desc: "🚀 WinTune is currently in its final stages of development! We are polishing the features for your safety. The program will be available for download very soon. Thank you for your interest!",
@@ -507,7 +539,7 @@
                 nav_features: "Características",
                 nav_screenshots: "Interfaz",
                 header_download: "Descargar",
-                hero_badge: "La versión 1.0 ya está disponible",
+                hero_badge: "La versión 1.1 ya está disponible",
                 hero_title_1: "WinTune —",
                 hero_title_2: "Optimización definitiva",
                 hero_title_3: "Windows 11",
@@ -520,7 +552,8 @@
                 card3_title: "WinTune — Universal (Sistema y Telemetría de software)",
                 card4_title: "WinTune — Universal (Privacidad y Discos)",
                 card5_title: "WinTune — Red (Configuración del adaptador)",
-                card6_title: "WinTune — Especificaciones (Información del sistema y PC)",
+                card6_title: "WinTune — Limpieza (Caché, archivos temporales y WinSxS)",
+                card7_title: "WinTune — Especificaciones (Información del sistema y PC)",
                 screens_open_btn: "Abrir captura",
                 features_title: "¿Por qué elegir WinTune?",
                 features_subtitle: "Máxima velocidad y control sobre Windows 11 sin arriesgar tu sistema.",
@@ -532,6 +565,8 @@
                 feat_3_desc: "Restauramos el menú contextual clásico, el Explorador de siempre y eliminamos el ruido visual con un solo clic.",
                 feat_4_title: "Sistema limpio sin basura",
                 feat_4_desc: "Desactivamos de forma segura componentes innecesarios (Xbox Live, Impresión, Fax) y mostramos un resumen completo de tu hardware.",
+                feat_5_title: "Limpieza profunda con un clic",
+                feat_5_desc: "Libera gigabytes de espacio sin riesgo: limpia cachés de navegadores (Chrome, Edge, Yandex), Discord, Steam, shaders de NVIDIA/AMD, archivos temporales y actualizaciones obsoletas de WinSxS.",
                 footer_text: "© 2024 WinTune. Diseñado para Windows 11. Todos los derechos reservados.",
                 toast_title: "¡WinTune llegará pronto!",
                 toast_desc: "🚀 ¡WinTune se encuentra actualmente en su etapa final de desarrollo! Estamos puliendo las funciones para tu seguridad. El programa estará disponible para descargar muy pronto. ¡Gracias por tu interés!",
@@ -541,7 +576,7 @@
                 nav_features: "Funktionen",
                 nav_screenshots: "Benutzeroberfläche",
                 header_download: "Herunterladen",
-                hero_badge: "Version 1.0 ist jetzt verfügbar",
+                hero_badge: "Version 1.1 ist jetzt verfügbar",
                 hero_title_1: "WinTune —",
                 hero_title_2: "Ultimative Optimierung",
                 hero_title_3: "Windows 11",
@@ -554,7 +589,8 @@
                 card3_title: "WinTune — Universal (System & Software-Telemetrie)",
                 card4_title: "WinTune — Universal (Datenschutz & Laufwerke)",
                 card5_title: "WinTune — Netzwerk (Adaptereinstellungen)",
-                card6_title: "WinTune — Spezifikationen (System- und PC-Informationen)",
+                card6_title: "WinTune — Bereinigung (Cache, temporäre Dateien & WinSxS)",
+                card7_title: "WinTune — Spezifikationen (System- und PC-Informationen)",
                 screens_open_btn: "Screenshot öffnen",
                 features_title: "Warum WinTune wählen?",
                 features_subtitle: "Maximale Geschwindigkeit und Kontrolle über Windows 11 ohne Risiko für Ihr System.",
@@ -566,6 +602,8 @@
                 feat_3_desc: "Wir stellen das klassische Kontextmenü und den vertrauten Datei-Explorer wieder her und entfernen visuelles Durcheinander mit einem Klick.",
                 feat_4_title: "Sauberes System ohne Ballast",
                 feat_4_desc: "Deaktivieren Sie unnötige Komponenten sicher (Xbox Live, Drucken, Fax) und erhalten Sie eine vollständige Übersicht über Ihre Hardware.",
+                feat_5_title: "Tiefenreinigung mit einem Klick",
+                feat_5_desc: "Geben Sie Gigabytes an Speicherplatz sicher frei: Bereinigen Sie Browser-Caches (Chrome, Edge, Yandex), Discord, Steam, NVIDIA/AMD-Shader, temporäre Dateien und veraltete WinSxS-Updates.",
                 footer_text: "© 2024 WinTune. Entwickelt für Windows 11. Alle Rechte vorbehalten.",
                 toast_title: "WinTune kommt bald!",
                 toast_desc: "🚀 WinTune befindet sich derzeit in der finalen Entwicklungsphase! Wir verbessern die Funktionen für Ihre Sicherheit. Das Programm wird in Kürze zum Download verfügbar sein. Vielen Dank für Ihr Interesse!",
@@ -575,7 +613,7 @@
                 nav_features: "Fonctionnalités",
                 nav_screenshots: "Interface",
                 header_download: "Télécharger",
-                hero_badge: "La version 1.0 est maintenant disponible",
+                hero_badge: "La version 1.1 est maintenant disponible",
                 hero_title_1: "WinTune —",
                 hero_title_2: "Optimisation ultime",
                 hero_title_3: "Windows 11",
@@ -588,7 +626,8 @@
                 card3_title: "WinTune — Universel (Système et Télémétrie des logiciels)",
                 card4_title: "WinTune — Universel (Confidentialité et Disques)",
                 card5_title: "WinTune — Réseau (Paramètres de l'adaptateur)",
-                card6_title: "WinTune — Spécifications (Informations système et PC)",
+                card6_title: "WinTune — Nettoyage (Cache, fichiers temporaires et WinSxS)",
+                card7_title: "WinTune — Spécifications (Informations système et PC)",
                 screens_open_btn: "Ouvrir la capture",
                 features_title: "Pourquoi choisir WinTune ?",
                 features_subtitle: "Vitesse et contrôle maximaux sur Windows 11 sans risque pour votre système.",
@@ -600,6 +639,8 @@
                 feat_3_desc: "Nous restaurons le menu contextuel classique, l'Explorateur familier et éliminons l'encombrement visuel en un clic.",
                 feat_4_title: "Système propre sans superflu",
                 feat_4_desc: "Désactivez en toute sécurité les composants inutiles (Xbox Live, Impression, Fax) et obtenez un résumé complet de votre matériel.",
+                feat_5_title: "Nettoyage en profondeur en un clic",
+                feat_5_desc: "Libérez des gigaoctets d'espace sans risque : nettoyez les caches des navigateurs (Chrome, Edge, Yandex), Discord, Steam, les shaders NVIDIA/AMD, les fichiers temporaires et les mises à jour WinSxS obsolètes.",
                 footer_text: "© 2024 WinTune. Conçu pour Windows 11. Tous droits réservés.",
                 toast_title: "WinTune arrive bientôt !",
                 toast_desc: "🚀 WinTune est actuellement dans sa phase finale de développement ! Nous peaufinons les fonctionnalités pour votre sécurité. Le programme sera disponible au téléchargement très bientôt. Merci de votre intérêt !",
@@ -609,7 +650,7 @@
                 nav_features: "核心功能",
                 nav_screenshots: "界面预览",
                 header_download: "下载",
-                hero_badge: "版本 1.0 现已可用",
+                hero_badge: "版本 1.1 现已可用",
                 hero_title_1: "WinTune —",
                 hero_title_2: "Windows 11 终极优化工具",
                 hero_title_3: "Windows 11",
@@ -622,7 +663,8 @@
                 card3_title: "WinTune — 通用 (系统与软件遥测)",
                 card4_title: "WinTune — 通用 (隐私与磁盘)",
                 card5_title: "WinTune — 网络 (适配器参数设置)",
-                card6_title: "WinTune — 硬件信息 (系统与PC信息)",
+                card6_title: "WinTune — 清理 (缓存、临时文件与 WinSxS)",
+                card7_title: "WinTune — 硬件信息 (系统与PC信息)",
                 screens_open_btn: "查看大图",
                 features_title: "为什么选择 WinTune？",
                 features_subtitle: "在不为系统带来风险的前提下，实现对 Windows 11 的最大速度与控制。",
@@ -634,6 +676,8 @@
                 feat_3_desc: "一键恢复经典右键菜单、熟悉的资源管理器，并去除视觉干扰。",
                 feat_4_title: "无冗余的纯净系统",
                 feat_4_desc: "安全禁用不必要的组件（Xbox Live、打印、传真），并展示您硬件的完整信息概览。",
+                feat_5_title: "一键深度清理",
+                feat_5_desc: "安全释放数 GB 空间：清理浏览器缓存 (Chrome、Edge、Yandex)、Discord、Steam、NVIDIA/AMD 着色器缓存、临时文件和过时的 WinSxS 更新。",
                 footer_text: "© 2024 WinTune. 专为 Windows 11 打造。保留所有权利。",
                 toast_title: "WinTune 即将发布！",
                 toast_desc: "🚀 WinTune 目前正处于开发的最后阶段！为了您的安全，我们正在进一步完善功能。程序很快就会开放下载。感谢您的关注！",
