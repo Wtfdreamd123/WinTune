@@ -1,802 +1,1247 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WinTune — Ultimate Windows 11 Optimization</title>
-    
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        graphite: '#0a0a0f',
-                        surface: '#12121a',
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WinTune — Ультимативная оптимизация Windows 11</title>
+<meta name="description" content="WinTune 1.2 — ультимативная оптимизация Windows 11: телеметрия, игровой буст, глубокая очистка кэша и настройка интерфейса в один клик.">
+<meta name="theme-color" content="#060913">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f6bff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='12' height='12' rx='3' fill='url(%23g)'/%3E%3Crect x='17' y='3' width='12' height='12' rx='3' fill='url(%23g)' opacity='.8'/%3E%3Crect x='3' y='17' width='12' height='12' rx='3' fill='url(%23g)' opacity='.8'/%3E%3Crect x='17' y='17' width='12' height='12' rx='3' fill='url(%23g)' opacity='.6'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   WinTune v1.2 — Fluent Glass Design System
+   ============================================================ */
+:root{
+  --bg-0:#04060e; --bg-1:#080d1c; --bg-2:#0b1226;
+  --indigo:#4f46e5; --indigo-deep:#312e81;
+  --blue:#2f6bff; --blue-deep:#2563eb;
+  --cyan:#22d3ee; --cyan-soft:#7dd3fc;
+  --violet:#8b5cf6; --magenta:#ec4899;
+  --ok:#34d399; --warn:#fbbf24; --danger:#fb7185; --info:#60a5fa;
+  --ink:#eef2ff; --muted:#a7b1cf; --faint:#7e89ab;
+  --glass-bg:rgba(13,19,40,.52);
+  --glass-strong:rgba(15,22,46,.78);
+  --glass-sub:rgba(255,255,255,.045);
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --nav-h:68px;
+  --shadow-1:0 24px 60px -24px rgba(1,4,16,.85), 0 10px 28px -14px rgba(1,4,16,.6);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"SF Pro Display","Helvetica Neue",Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth;scrollbar-gutter:stable;scrollbar-color:#3b5bd6 #0a0f1e;scrollbar-width:thin}
+body{
+  font-family:var(--font);background:var(--bg-0);color:var(--ink);
+  line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;min-height:100vh;
+}
+body.lb-open{overflow:hidden}
+::selection{background:rgba(34,211,238,.32);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.03)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2f6bff,#4f46e5);border-radius:8px;border:2px solid #070b18}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#22d3ee,#2f6bff)}
+img{max-width:100%;display:block}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid #67e8f9;outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92%);margin-inline:auto;position:relative;z-index:1}
 
-    <!-- Кастомные стили и анимации -->
-    <style>
-        body {
-            background-color: #0a0a0f;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
+/* ---------- Animated mesh background ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(1200px 800px at 12% -10%, rgba(67,56,202,.34), transparent 60%),
+    radial-gradient(1000px 720px at 88% 8%, rgba(34,211,238,.14), transparent 55%),
+    radial-gradient(950px 900px at 50% 112%, rgba(47,107,255,.22), transparent 62%),
+    linear-gradient(180deg,#05070f 0%,#070b18 42%,#05070f 100%);
+}
+.bg::after{content:"";position:absolute;inset:-10% -10% auto;height:55%;
+  background:radial-gradient(60% 55% at 50% 0%, rgba(96,165,250,.13), transparent 70%)}
+.bg-grid{position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(148,163,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.05) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(80% 62% at 50% 0%,#000 25%,transparent 100%);
+  mask-image:radial-gradient(80% 62% at 50% 0%,#000 25%,transparent 100%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen;will-change:transform}
+.orb-1{width:58vmin;height:58vmin;top:-12%;left:-6%;opacity:.6;
+  background:radial-gradient(circle at 35% 35%, rgba(79,70,229,.85), rgba(79,70,229,0) 70%);
+  animation:orbA 30s ease-in-out infinite alternate}
+.orb-2{width:48vmin;height:48vmin;top:12%;right:-10%;opacity:.5;
+  background:radial-gradient(circle at 40% 40%, rgba(6,182,212,.8), rgba(6,182,212,0) 70%);
+  animation:orbB 38s ease-in-out infinite alternate}
+.orb-3{width:62vmin;height:62vmin;bottom:-18%;left:22%;opacity:.55;
+  background:radial-gradient(circle at 45% 40%, rgba(37,99,235,.8), rgba(37,99,235,0) 70%);
+  animation:orbC 44s ease-in-out infinite alternate}
+.orb-4{width:34vmin;height:34vmin;top:44%;left:44%;opacity:.32;
+  background:radial-gradient(circle at 40% 40%, rgba(139,92,246,.85), rgba(139,92,246,0) 70%);
+  animation:orbB 26s ease-in-out infinite alternate-reverse}
+@keyframes orbA{0%{transform:translate3d(-6%,-4%,0) scale(1)}50%{transform:translate3d(7%,9%,0) scale(1.14)}100%{transform:translate3d(-3%,3%,0) scale(.95)}}
+@keyframes orbB{0%{transform:translate3d(4%,6%,0) scale(1)}50%{transform:translate3d(-8%,-7%,0) scale(1.1)}100%{transform:translate3d(5%,-2%,0) scale(.92)}}
+@keyframes orbC{0%{transform:translate3d(-5%,4%,0) scale(.96)}50%{transform:translate3d(6%,-8%,0) scale(1.12)}100%{transform:translate3d(-2%,6%,0) scale(1)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px}
 
-        /* Красивый скроллбар */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0a0a0f; }
-        ::-webkit-scrollbar-thumb { background: #2d2d3d; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #4c4c66; }
+/* ---------- Glass primitives ---------- */
+.glass{
+  position:relative;border-radius:var(--r-lg);
+  background:linear-gradient(150deg, rgba(255,255,255,.085), rgba(255,255,255,.028) 34%, rgba(255,255,255,.012) 62%, rgba(255,255,255,.03)), var(--glass-bg);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09), inset 0 -1px 0 rgba(0,0,0,.22), inset 1px 0 0 rgba(255,255,255,.04), var(--shadow-1);
+}
+.glass::before{ /* стеклянная кромка: свет сверху/слева, тень снизу/справа */
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(160deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.10) 18%, rgba(255,255,255,.04) 46%, rgba(0,0,0,.32) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.glass.strong{background:linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.03) 34%, rgba(255,255,255,.015) 62%, rgba(255,255,255,.035)), var(--glass-strong)}
 
-        /* Живой фон (Анимированные градиенты) */
-        .bg-blob {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(140px);
-            z-index: -1;
-            opacity: 0.3;
-            animation: float 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .blob-1 {
-            top: -15%; left: -10%;
-            width: 60vw; height: 60vw;
-            background: radial-gradient(circle, #8b5cf6 0%, transparent 60%);
-        }
-        .blob-2 {
-            bottom: -15%; right: -10%;
-            width: 70vw; height: 70vw;
-            background: radial-gradient(circle, #3b82f6 0%, transparent 60%);
-            animation-delay: -7s;
-        }
-        .blob-3 {
-            top: 30%; left: 30%;
-            width: 40vw; height: 40vw;
-            background: radial-gradient(circle, #d946ef 0%, transparent 60%);
-            animation-duration: 20s;
-            opacity: 0.15;
-        }
+/* ---------- Windows 11 Reveal Highlight ---------- */
+.reveal{position:relative}
+.reveal::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(440px circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(125,175,255,.13), rgba(125,175,255,.045) 38%, transparent 62%);
+  opacity:0;transition:opacity .35s ease;
+}
+.reveal:hover::after{opacity:1}
+.rv-border{
+  position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(230px circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(150,200,255,.65), rgba(150,200,255,.12) 46%, transparent 72%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  opacity:0;transition:opacity .3s ease;
+}
+.reveal:hover .rv-border{opacity:1}
 
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(80px, 40px) scale(1.1); }
-        }
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:13px 22px;border-radius:14px;font-weight:600;font-size:15px;line-height:1.2;
+  color:var(--ink);cursor:pointer;text-decoration:none;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.03)), rgba(16,23,46,.55);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 26px -12px rgba(2,6,20,.7);
+  transition:transform .18s var(--ease), box-shadow .25s ease, border-color .25s ease, filter .25s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 16px 34px -12px rgba(2,6,20,.85)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn svg{flex:none}
+.btn-primary{
+  background:linear-gradient(135deg,#2563eb 0%,#4f46e5 58%,#7c3aed 125%);
+  border-color:rgba(147,197,253,.38);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 12px 32px -10px rgba(37,99,235,.6), 0 4px 16px -6px rgba(34,211,238,.4);
+}
+.btn-primary:hover{filter:saturate(1.15) brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 18px 42px -12px rgba(37,99,235,.75), 0 6px 22px -6px rgba(34,211,238,.5)}
+.btn-primary::after{
+  content:"";position:absolute;top:0;bottom:0;left:-65%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);transition:left .6s var(--ease);pointer-events:none;
+}
+.btn-primary:hover::after{left:125%}
+.btn-sm{padding:9px 16px;font-size:13.5px;border-radius:11px;gap:8px}
+.btn-xs{padding:7px 11px;font-size:12px;border-radius:10px;gap:6px}
 
-        /* Очень плавная анимация появления при скролле */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+/* ---------- Scroll reveal / entrance ---------- */
+.js .sr{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .8s var(--ease), transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .sr.in{opacity:1;transform:none}
+.js .stage{opacity:0;animation:rise .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 
-        /* Стеклянные карточки (Glassmorphism) */
-        .glass-card {
-            background: rgba(18, 18, 26, 0.6);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+/* ---------- Scroll progress ---------- */
+#scrollProgress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#2563eb,#22d3ee,#8b5cf6);box-shadow:0 0 10px rgba(34,211,238,.6);pointer-events:none}
 
-        /* Свечение и подъем карточек преимуществ */
-        .feature-card:hover {
-            transform: translateY(-8px);
-            background: rgba(25, 25, 36, 0.8);
-            border-color: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 30px -5px rgba(139, 92, 246, 0.2);
-        }
+/* ---------- Navbar ---------- */
+#siteHeader{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);display:flex;align-items:center}
+#siteHeader::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(10,15,32,.66), rgba(10,15,32,.44));
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  opacity:.9;transition:opacity .3s ease, background .3s ease;
+}
+#siteHeader.scrolled::before{opacity:1;background:linear-gradient(180deg, rgba(9,13,29,.86), rgba(9,13,29,.7));box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 14px 38px -18px rgba(1,4,16,.9)}
+.nav-inner{display:flex;align-items:center;gap:18px;width:min(1180px,92%);margin-inline:auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand .logo{filter:drop-shadow(0 2px 8px rgba(47,107,255,.55))}
+.ver-pill{font:600 10.5px/1 var(--mono);letter-spacing:.06em;color:#9be8f7;background:rgba(34,211,238,.1);
+  border:1px solid rgba(34,211,238,.3);padding:3px 8px;border-radius:999px;box-shadow:0 0 12px rgba(34,211,238,.18) inset}
+.nav-links{display:flex;gap:4px;margin-left:8px}
+.nav-link{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;position:relative;transition:color .2s ease}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{color:#fff}
+.nav-link.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px rgba(34,211,238,.8)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
 
-        /* Модальное окно */
-        .modal-overlay {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-            backdrop-filter: blur(8px);
-        }
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .modal-content {
-            transform: scale(0.95) translateY(20px);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .modal-overlay.active .modal-content {
-            transform: scale(1) translateY(0);
-        }
+/* language switcher */
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.12);background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(16,23,46,.5);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font-size:13px;font-weight:600;color:var(--ink);transition:border-color .2s, transform .18s var(--ease)}
+.lang-btn:hover{border-color:rgba(255,255,255,.24);transform:translateY(-1px)}
+.lang-btn .chev{transition:transform .25s var(--ease);opacity:.7}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.flag{width:19px;height:13px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18);flex:none}
+.lang-menu{position:absolute;top:calc(100% + 10px);right:0;width:232px;padding:8px;border-radius:16px;list-style:none;z-index:55;
+  opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:opacity .25s var(--ease), transform .25s var(--ease);
+  max-height:min(420px,64vh);overflow:auto}
+.lang.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
+.lang-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:0;background:transparent;
+  cursor:pointer;font-size:13.5px;color:var(--muted);transition:background .15s, color .15s;text-align:left}
+.lang-menu button:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+.lang-menu button[aria-checked="true"]{background:rgba(47,107,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(125,175,255,.28)}
+.lang-menu .lcheck{margin-left:auto;opacity:0;color:var(--cyan)}
+.lang-menu button[aria-checked="true"] .lcheck{opacity:1}
+.lang-menu .lcode{margin-left:auto;font:600 10.5px var(--mono);color:var(--faint);letter-spacing:.08em}
+.lang-menu button[aria-checked="true"] .lcode{display:none}
 
-        /* Toast Уведомление */
-        .toast {
-            position: fixed;
-            top: 24px;
-            left: 50%;
-            transform: translate(-50%, -150%);
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 100;
-        }
-        .toast.show {
-            transform: translate(-50%, 0);
-        }
-    </style>
+/* burger + mobile panel */
+#burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.12);cursor:pointer;
+  background:rgba(16,23,46,.5);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#burger span{display:block;width:17px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease), opacity .2s}
+#burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.m-nav{position:fixed;top:calc(var(--nav-h) + 8px);left:12px;right:12px;z-index:49;padding:14px;border-radius:18px;
+  display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(-10px);pointer-events:none;
+  transition:opacity .28s var(--ease), transform .28s var(--ease)}
+.m-nav.open{opacity:1;transform:none;pointer-events:auto}
+.m-nav a.m-link{padding:12px 14px;border-radius:12px;text-decoration:none;font-size:15px;color:var(--muted);transition:background .15s,color .15s}
+.m-nav a.m-link:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.m-nav .btn{margin-top:6px}
+
+/* ---------- Hero ---------- */
+main{position:relative;z-index:2}
+.hero{padding:calc(var(--nav-h) + 70px) 0 96px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:600;color:#cfe3ff;
+  border:1px solid rgba(125,175,255,.28);background:linear-gradient(150deg,rgba(47,107,255,.16),rgba(34,211,238,.07)),rgba(14,20,42,.5);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 22px -10px rgba(37,99,235,.5)}
+.badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s ease-out infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(34px,5.2vw,62px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:22px 0 20px}
+.hero-t1{display:block;font-size:.4em;font-weight:600;color:var(--muted);letter-spacing:.01em;margin-bottom:12px}
+.grad-text{background:linear-gradient(92deg,#60a5fa 0%,#22d3ee 45%,#818cf8 90%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 9s ease-in-out infinite alternate}
+@keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+.hero-desc{font-size:16.5px;color:var(--muted);line-height:1.7;max-width:54ch}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 24px}
+.meta-row{display:flex;gap:20px;flex-wrap:wrap}
+.meta-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--faint)}
+.meta-item svg{color:var(--cyan);flex:none}
+
+/* hero product frame (реальный скриншот приложения) */
+.hero-visual{position:relative}
+.hero-float{position:relative;animation:heroFloat 10s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-glow{position:absolute;inset:-14% -12%;z-index:0;pointer-events:none;filter:blur(34px);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(47,107,255,.3), rgba(34,211,238,.12) 46%, transparent 72%)}
+.hero-frame{position:relative;z-index:1;display:block;width:100%;max-width:600px;margin-inline:auto;border-radius:20px;
+  overflow:hidden;padding:0;border:0;cursor:zoom-in;text-align:left;
+  transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);
+  transition:transform .5s var(--ease), box-shadow .3s ease}
+.hero-frame.tilting{transition:transform .1s ease-out, box-shadow .3s ease}
+.hero-frame:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 36px 80px -28px rgba(1,4,16,.95), 0 0 46px -18px rgba(34,211,238,.5)}
+.hf-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);position:relative;z-index:2}
+.hf-title{font-size:12.5px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hf-glyphs{margin-left:auto;color:#5b6685;font-size:11px;letter-spacing:.4em;flex:none;user-select:none}
+.hf-media{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a1024}
+.hf-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:2;
+  transition:opacity .6s ease, transform .6s var(--ease)}
+.js .hf-media img{opacity:0}
+.js .hf-media img.loaded{opacity:1}
+.hero-frame:hover .hf-media img.loaded{transform:scale(1.03)}
+.hf-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.05) 46%,transparent 60%);
+  background-size:250% 100%;animation:sheen 8s ease-in-out infinite}
+@keyframes sheen{0%{background-position:130% 0}55%{background-position:-40% 0}100%{background-position:-40% 0}}
+
+/* ---------- Sections ---------- */
+section{padding:96px 0;position:relative;scroll-margin-top:calc(var(--nav-h) + 24px)}
+#screenshots::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 440px at 88% 0%, rgba(34,211,238,.07), transparent 65%)}
+#features::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 480px at 8% 22%, rgba(99,102,241,.09), transparent 65%)}
+.sec-head{margin-bottom:44px;max-width:760px}
+.kicker{display:flex;align-items:center;gap:10px;font:600 11.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.kicker::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 10px rgba(34,211,238,.7)}
+.sec-head h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;margin:14px 0 12px;line-height:1.12}
+.sec-desc{font-size:15.5px;color:var(--muted);line-height:1.7}
+.sec-hint{margin-top:12px;font-size:12.5px;color:var(--faint);display:flex;align-items:center;gap:8px}
+.sec-hint svg{color:var(--cyan);flex:none}
+
+/* ---------- Screenshots ---------- */
+.shots-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;perspective:1600px}
+.shot-card{overflow:hidden;transition:transform .55s var(--ease), box-shadow .3s ease;will-change:transform}
+.shot-card.tilting{transition:transform .1s ease-out, box-shadow .3s ease}
+.shot-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 34px 70px -26px rgba(1,4,16,.95), 0 0 40px -18px var(--acc,#22d3ee)}
+.sp7{grid-column:span 7}.sp5{grid-column:span 5}.sp4{grid-column:span 4}.sp6{grid-column:span 6}
+.shot-media{display:block;width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;border:0;padding:0;
+  background:#0a1024;cursor:zoom-in;text-align:left}
+.shot-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:2;
+  transition:opacity .6s ease, transform .6s var(--ease)}
+.js .shot-media img{opacity:0}
+.js .shot-media img.loaded{opacity:1}
+.shot-card:hover .shot-media img.loaded{transform:scale(1.035)}
+.shot-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(4,8,20,.5));opacity:0;transition:opacity .3s}
+.shot-media:hover::after{opacity:1}
+.zoom-hint{position:absolute;left:50%;top:50%;z-index:4;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;pointer-events:none;
+  background:rgba(15,22,46,.65);border:1px solid rgba(255,255,255,.25);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  opacity:0;transform:scale(.75);transition:opacity .3s, transform .3s var(--ease)}
+.shot-media:hover .zoom-hint,.hero-frame:hover .zoom-hint{opacity:1;transform:none}
+.shot-bar{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:2}
+.shot-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(140deg,var(--acc,#22d3ee),rgba(255,255,255,.06) 170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 5px 12px -5px var(--acc,#22d3ee)}
+.shot-title{font-size:13px;color:var(--muted);flex:1;min-width:0;line-height:1.4}
+.shot-open{flex:none}
+/* стилизованный fallback-превью окна (если изображение недоступно) */
+.shot-fallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(160deg,#0b1226,#0a0f22 55%,#0d1430);font-size:clamp(7px,1.05vw,11px)}
+.hf-media .shot-fallback{font-size:clamp(8px,1.2vw,13px)}
+.fw{width:86%;height:82%;display:flex;flex-direction:column;border-radius:1.2em;overflow:hidden;
+  background:rgba(16,23,46,.88);border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 2em 4em -1.5em rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.1)}
+.fw-bar{display:flex;align-items:center;gap:.7em;padding:.8em 1.1em;border-bottom:1px solid rgba(255,255,255,.07)}
+.fw-bar .logo{width:1.4em;height:1.4em}
+.fw-name{font-weight:700;color:#dfe6f5;font-size:1em;letter-spacing:.02em}
+.fw-glyphs{margin-left:auto;color:#5b6685;font-size:.9em;letter-spacing:.35em}
+.fw-main{flex:1;display:flex;min-height:0}
+.fw-side{width:24%;padding:1em .8em;display:flex;flex-direction:column;gap:.7em;border-right:1px solid rgba(255,255,255,.06)}
+.fw-side i{height:1.6em;border-radius:.5em;background:rgba(255,255,255,.06)}
+.fw-side i.on{background:linear-gradient(90deg,rgba(47,107,255,.45),rgba(34,211,238,.25));box-shadow:inset 0 0 0 1px rgba(125,175,255,.35)}
+.fw-rows{flex:1;padding:1.1em 1.3em;display:flex;flex-direction:column;justify-content:space-evenly;gap:.6em}
+.fw-row{display:flex;align-items:center;gap:.8em}
+.fw-dot{width:1.5em;height:1.5em;border-radius:.5em;flex:none;background:linear-gradient(140deg,var(--acc,#22d3ee),rgba(255,255,255,.08));opacity:.85}
+.fw-line{height:.85em;border-radius:1em;background:rgba(255,255,255,.14);width:var(--w,50%)}
+.fw-line.sm{height:.6em;background:rgba(255,255,255,.07);width:var(--w2,26%)}
+.fw-tgl{margin-left:auto;width:2.6em;height:1.4em;border-radius:1em;background:rgba(255,255,255,.12);position:relative;flex:none}
+.fw-tgl::after{content:"";position:absolute;top:.2em;left:.2em;width:1em;height:1em;border-radius:50%;background:#aab4cf}
+.fw-tgl.on{background:linear-gradient(135deg,#2563eb,#0ea5e9)}
+.fw-tgl.on::after{left:auto;right:.2em;background:#fff}
+.fw-mark{position:absolute;right:4%;bottom:6%;width:22%;opacity:.1;color:var(--acc,#22d3ee);pointer-events:none}
+.fw-mark svg{width:100%;height:auto}
+
+/* ---------- Features ---------- */
+.f-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.f-card{grid-column:span 2;padding:26px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.f-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(140deg,var(--c1,#2f6bff),var(--c2,#22d3ee));
+  box-shadow:0 10px 24px -10px var(--c2,#22d3ee), inset 0 1px 0 rgba(255,255,255,.35)}
+.f-card h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.f-card p{font-size:14px;color:var(--muted);line-height:1.7}
+.f-wide{grid-column:span 4}
+.f-wide::after{background:radial-gradient(520px circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(45,212,191,.12), rgba(34,211,238,.04) 40%, transparent 64%)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid rgba(255,255,255,.07);padding:36px 0 42px;position:relative;z-index:2;
+  background:linear-gradient(180deg,transparent,rgba(6,9,20,.65))}
+.f-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.f-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.f-copy{margin-top:10px;font-size:12.5px;color:var(--faint);max-width:46ch;line-height:1.6}
+.f-links{display:flex;gap:20px;flex-wrap:wrap;padding-top:6px}
+.f-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--cyan)}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:22px;
+  visibility:hidden;pointer-events:none;transition:visibility .35s}
+.lightbox.open{visibility:visible;pointer-events:auto}
+.lb-scrim{position:absolute;inset:0;background:rgba(3,5,12,.62);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  opacity:0;transition:opacity .3s ease}
+.lightbox.open .lb-scrim{opacity:1}
+.lb-shell{position:relative;z-index:1;width:min(1080px,94vw);max-height:88vh;display:flex;flex-direction:column;
+  border-radius:22px;padding:14px;opacity:0;transform:translateY(18px) scale(.965);
+  transition:opacity .35s var(--ease), transform .35s var(--ease)}
+.lightbox.open .lb-shell{opacity:1;transform:none}
+.lb-media{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:14px;
+  background:rgba(5,8,18,.5);position:relative}
+.lb-media > *{animation:lbIn .3s var(--ease)}
+@keyframes lbIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.lb-media img{max-width:100%;max-height:calc(88vh - 140px);object-fit:contain;border-radius:10px}
+.lb-fallback{width:min(880px,100%);aspect-ratio:16/10;position:relative;font-size:clamp(11px,1.5vw,17px)}
+.lb-fallback .shot-fallback{position:absolute;inset:0;font-size:inherit;border-radius:10px}
+.lb-bar{display:flex;align-items:center;gap:12px;padding:12px 6px 2px;flex-wrap:wrap}
+.lb-title{flex:1;font-size:13.5px;color:var(--muted);min-width:180px;line-height:1.4}
+.lb-count{font:600 12px var(--mono);color:var(--faint);letter-spacing:.08em}
+.lb-nav{display:flex;gap:8px}
+.lb-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .2s, transform .18s var(--ease)}
+.lb-btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.lb-close{position:absolute;top:-14px;right:-14px;z-index:2;background:rgba(20,28,56,.9)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){.hero-grid{gap:36px}}
+@media (max-width:980px){
+  .f-grid .f-card{grid-column:span 3}
+  .f-grid .f-wide{grid-column:span 6}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .nav-dl{display:none}
+  #burger{display:flex}
+  .hero{padding-top:calc(var(--nav-h) + 48px)}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-desc{max-width:none}
+  .hero-float{animation:none}
+  .hero-frame{transform:none;max-width:640px}
+  .shots-grid .shot-card{grid-column:span 6}
+  .shots-grid .shot-card:last-child{grid-column:span 12}
+}
+@media (min-width:901px){.m-nav{display:none}}
+@media (max-width:640px){
+  section{padding:72px 0}
+  .shots-grid .shot-card{grid-column:span 12}
+  .f-grid .f-card{grid-column:span 6}
+  .lb-close{top:8px;right:8px}
+  .lb-shell{padding:10px}
+  .lb-media img{max-height:calc(88vh - 170px)}
+  .cta-row .btn{flex:1;justify-content:center}
+  .shot-bar{flex-wrap:wrap}
+  .shot-title{flex-basis:calc(100% - 46px)}
+  .shot-open{margin-left:42px}
+}
+@media (max-width:560px){
+  .lang-code{display:none}
+  .ver-pill{display:none}
+  .hero h1{font-size:clamp(30px,9vw,40px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .orb,.hero-float,.hf-sheen,.grad-text,.badge .pulse{animation:none !important}
+  .hero-frame{transform:none}
+  .js .sr,.js .stage{opacity:1;transform:none;animation:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms !important}
+}
+</style>
 </head>
-<body class="antialiased min-h-screen flex flex-col relative selection:bg-fuchsia-500/30 selection:text-white">
+<body>
 
-    <!-- Живой фон -->
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
-    <div class="bg-blob blob-3"></div>
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wlg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <symbol id="wlogo" viewBox="0 0 32 32">
+      <rect x="3" y="3" width="12" height="12" rx="3" fill="url(#wlg)"/>
+      <rect x="17" y="3" width="12" height="12" rx="3" fill="url(#wlg)" opacity=".82"/>
+      <rect x="3" y="17" width="12" height="12" rx="3" fill="url(#wlg)" opacity=".82"/>
+      <rect x="17" y="17" width="12" height="12" rx="3" fill="url(#wlg)" opacity=".6"/>
+    </symbol>
+  </defs>
+</svg>
 
-    <!-- Шапка (Header) -->
-    <header class="fixed w-full top-0 z-50 border-b border-white/5 bg-graphite/60 backdrop-blur-xl transition-all">
-        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
-            <!-- Логотип -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shadow-lg shadow-violet-500/20 group-hover:scale-105 transition-transform duration-300">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <span class="text-xl font-bold tracking-tight text-white">Win<span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-blue-400">Tune</span></span>
-            </a>
+<!-- Animated background -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div id="scrollProgress" aria-hidden="true"></div>
 
-            <!-- Навигация -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                <a href="#features" class="hover:text-white transition-colors duration-300" data-i18n="nav_features">Возможности</a>
-                <a href="#screenshots" class="hover:text-white transition-colors duration-300" data-i18n="nav_screenshots">Интерфейс</a>
-            </nav>
-
-            <!-- Правая часть шапки (Язык + Кнопка) -->
-            <div class="flex items-center gap-4">
-                <!-- Переключатель языков -->
-                <div class="relative">
-                    <button id="langBtn" class="flex items-center gap-2 px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 text-sm font-medium text-slate-300 hover:text-white group cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
-                        <span id="currentLangText">RU</span>
-                    </button>
-                    <!-- Выпадающий список -->
-                    <div id="langMenu" class="absolute right-0 mt-2 w-36 bg-surface/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl hidden flex-col py-2 z-50 overflow-hidden">
-                        <button onclick="setLanguage('ru')" class="text-left px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors">🇷🇺 Русский</button>
-                        <button onclick="setLanguage('en')" class="text-left px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors">🇬🇧 English</button>
-                        <button onclick="setLanguage('es')" class="text-left px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors">🇪🇸 Español</button>
-                        <button onclick="setLanguage('de')" class="text-left px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors">🇩🇪 Deutsch</button>
-                        <button onclick="setLanguage('fr')" class="text-left px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors">🇫🇷 Français</button>
-                        <button onclick="setLanguage('zh')" class="text-left px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors">🇨🇳 中文</button>
-                    </div>
-                </div>
-
-                <!-- Кнопка Скачать (В шапке) -->
-                <button class="download-trigger hidden md:flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 text-sm font-medium text-white group">
-                    <span data-i18n="header_download">Скачать</span>
-                    <svg class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Главный экран (Hero) -->
-    <main class="flex-grow pt-40 pb-24 relative z-10">
-        <section class="container mx-auto px-6 text-center max-w-4xl">
-            <div class="reveal">
-                <!-- Бейдж -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-10 text-sm text-slate-300 font-medium">
-                    <span class="relative flex h-2 w-2">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
-                    </span>
-                    <span data-i18n="hero_badge">Версия 1.1 уже доступна</span>
-                </div>
-                
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-8 leading-[1.15]">
-                    <span data-i18n="hero_title_1">WinTune —</span> <br/>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-400 to-blue-400" data-i18n="hero_title_2">Ультимативная оптимизация</span><br/>
-                    <span data-i18n="hero_title_3">Windows 11</span>
-                </h1>
-                
-                <p class="text-lg md:text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed font-light" data-i18n="hero_subtitle">
-                    Верните контроль над своей системой: отключите телеметрию, ускорьте игры и настройте интерфейс в один клик. Никакого мусора, только чистый C# и безопасность.
-                </p>
-                
-                <!-- Главная кнопка с живой градиентной рамкой -->
-                <button class="download-trigger relative group rounded-xl p-[1px] overflow-hidden mx-auto w-full md:w-auto inline-flex">
-                    <span class="absolute inset-0 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-blue-600 rounded-xl opacity-60 group-hover:opacity-100 blur-md transition-all duration-500 animate-[pulse_3s_ease-in-out_infinite]"></span>
-                    <span class="absolute inset-0 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-blue-600 rounded-xl opacity-100 group-hover:scale-105 transition-all duration-500"></span>
-                    
-                    <div class="relative px-10 py-4 bg-[#0a0a0f] rounded-xl group-hover:bg-transparent transition-all duration-300 flex items-center justify-center gap-3 text-white font-semibold text-lg">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                        <span data-i18n="hero_btn_download">Скачать бесплатно (64-bit)</span>
-                    </div>
-                </button>
-            </div>
-        </section>
-
-        <!-- Скриншоты (Стеклянная галерея) -->
-        <section id="screenshots" class="container mx-auto px-6 py-24">
-            <div class="text-center mb-20 reveal">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6" data-i18n="screens_title">Интуитивный интерфейс</h2>
-                <p class="text-slate-400 text-lg max-w-2xl mx-auto" data-i18n="screens_subtitle">Все настройки разложены по полочкам. Просто, понятно и безопасно.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto items-start">
-                
-                <!-- Скриншот 1: image.png -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(139,92,246,0.3)] hover:border-violet-500/30 transition-all duration-500 overflow-hidden" onclick="openModal('image.png', translations[currentLang]['card1_title'])">
-                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
-                        </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card1_title">WinTune — Windows 11 (Система, Обновления, Панель задач)</div>
-                    </div>
-                    <img src="image.png" alt="WinTune Windows 11" class="w-full h-auto block rounded-b-xl object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
-                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
-                    </div>
-                </div>
-
-                <!-- Скриншот 2: image1.png -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.3)] hover:border-blue-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 100ms;" onclick="openModal('image1.png', translations[currentLang]['card2_title'])">
-                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
-                        </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card2_title">WinTune — Windows 11 (Приватность, Игры, Дополнительно)</div>
-                    </div>
-                    <img src="image1.png" alt="WinTune Windows 11 Privacy" class="w-full h-auto block rounded-b-xl object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
-                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
-                    </div>
-                </div>
-
-                <!-- Скриншот 3: image2.png -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(139,92,246,0.3)] hover:border-violet-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 200ms;" onclick="openModal('image2.png', translations[currentLang]['card3_title'])">
-                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
-                        </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card3_title">WinTune — Универсальное (Система и Телеметрия софта)</div>
-                    </div>
-                    <img src="image2.png" alt="WinTune Universal System" class="w-full h-auto block rounded-b-xl object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
-                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
-                    </div>
-                </div>
-
-                <!-- Скриншот 4: image3.png -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.3)] hover:border-blue-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 300ms;" onclick="openModal('image3.png', translations[currentLang]['card4_title'])">
-                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
-                        </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card4_title">WinTune — Универсальное (Конфиденциальность и Диски)</div>
-                    </div>
-                    <img src="image3.png" alt="WinTune Universal Privacy" class="w-full h-auto block rounded-b-xl object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
-                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
-                    </div>
-                </div>
-
-                <!-- Скриншот 5: image4.png -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(139,92,246,0.3)] hover:border-violet-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 400ms;" onclick="openModal('image4.png', translations[currentLang]['card5_title'])">
-                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
-                        </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card5_title">WinTune — Сеть (Настройка параметров адаптера)</div>
-                    </div>
-                    <img src="image4.png" alt="WinTune Network Adapter Settings" class="w-full h-auto block rounded-b-xl object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
-                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
-                    </div>
-                </div>
-
-                <!-- Скриншот 6: image6.png (Очистка) -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(16,185,129,0.3)] hover:border-emerald-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 500ms;" onclick="openModal('image6.png', translations[currentLang]['card6_title'])">
-                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
-                        </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card6_title">WinTune — Очистка (Удаление кэша, временных файлов и WinSxS)</div>
-                    </div>
-                    <img src="image6.png" alt="WinTune Cleanup" class="w-full h-auto block rounded-b-xl object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
-                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
-                    </div>
-                </div>
-
-                <!-- Скриншот 7: image5.png -->
-                <div class="reveal rounded-2xl border border-white/10 bg-transparent relative group cursor-pointer hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.3)] hover:border-blue-500/30 transition-all duration-500 overflow-hidden" style="transition-delay: 600ms;" onclick="openModal('image5.png', translations[currentLang]['card7_title'])">
-                    <div class="flex items-center px-5 py-3 bg-white/5 border-b border-white/10">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
-                        </div>
-                        <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide" data-i18n="card7_title">WinTune — Характеристики (Информация о системе и ПК)</div>
-                    </div>
-                    <img src="image5.png" alt="WinTune System Specifications" class="w-full h-auto block rounded-b-xl object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-300 flex items-end p-8 pointer-events-none mt-12">
-                        <h3 class="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300" data-i18n="screens_open_btn">Открыть скриншот</h3>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Преимущества (Стеклянные карточки) -->
-        <section id="features" class="container mx-auto px-6 py-24 relative">
-            <div class="text-center mb-20 reveal">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6" data-i18n="features_title">Почему выбирают WinTune?</h2>
-                <p class="text-slate-400 text-lg max-w-2xl mx-auto" data-i18n="features_subtitle">Максимум скорости и контроля над Windows 11 без риска для системы.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
-                <!-- Карточка 1 -->
-                <div class="glass-card feature-card reveal rounded-2xl p-8 relative overflow-hidden group">
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-violet-500/20 rounded-full blur-2xl group-hover:bg-violet-500/30 transition-colors duration-500"></div>
-                    <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mb-6 text-violet-400 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="feat_1_title">Приватность под замком</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat_1_desc">Блокируем телеметрию Windows, Edge и стороннего софта. Никакой скрытой слежки и фоновой отправки данных.</p>
-                </div>
-
-                <!-- Карточка 2 -->
-                <div class="glass-card feature-card reveal rounded-2xl p-8 relative overflow-hidden group" style="transition-delay: 100ms;">
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl group-hover:bg-blue-500/30 transition-colors duration-500"></div>
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="feat_2_title">Игровой буст и низкий пинг</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat_2_desc">Активируем Game Mode, отключаем лишние службы и тонко настраиваем Wi-Fi/сетевой адаптер для стабильного коннекта.</p>
-                </div>
-
-                <!-- Карточка 3 -->
-                <div class="glass-card feature-card reveal rounded-2xl p-8 relative overflow-hidden group" style="transition-delay: 200ms;">
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-fuchsia-500/20 rounded-full blur-2xl group-hover:bg-fuchsia-500/30 transition-colors duration-500"></div>
-                    <div class="w-12 h-12 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center mb-6 text-fuchsia-400 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="feat_3_title">Удобный интерфейс</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat_3_desc">Возвращаем классическое контекстное меню, привычный проводник и убираем визуальный шум одним кликом.</p>
-                </div>
-
-                <!-- Карточка 4 -->
-                <div class="glass-card feature-card reveal rounded-2xl p-8 relative overflow-hidden group" style="transition-delay: 300ms;">
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl group-hover:bg-emerald-500/30 transition-colors duration-500"></div>
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 text-emerald-400 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="feat_4_title">Чистая система без хлама</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat_4_desc">Безопасно отключаем ненужные компоненты (Xbox Live, печать, факс) и показываем полную сводку о вашем железе.</p>
-                </div>
-
-                <!-- Карточка 5 -->
-                <div class="glass-card feature-card reveal rounded-2xl p-8 relative overflow-hidden group" style="transition-delay: 400ms;">
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 rounded-full blur-2xl group-hover:bg-cyan-500/30 transition-colors duration-500"></div>
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6 text-cyan-400 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="feat_5_title">Глубокая очистка в один клик</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat_5_desc">Освобождайте гигабайты места без риска: удаляйте кэш браузеров (Chrome, Edge, Яндекс), Discord, Steam, шейдеры NVIDIA/AMD, временные файлы и устаревшие обновления WinSxS.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Подвал (Footer) -->
-    <footer class="border-t border-white/5 bg-[#0a0a0f]/80 backdrop-blur-md pt-16 pb-8 relative z-10">
-        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
-                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <span class="text-lg font-bold text-slate-300">WinTune <span class="text-sm font-normal text-slate-500 ml-1">v1.2</span></span>
-            </div>
-            
-            <div class="text-sm text-slate-500 text-center md:text-left" data-i18n="footer_text">
-                &copy; 2024 WinTune. Разработано для Windows 11. Все права защищены.
-            </div>
-
-            <div class="flex gap-4">
-                <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
-                </a>
-                <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Модальное окно (Просмотр скриншота) -->
-    <div id="imageModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 md:p-8" onclick="closeModal(event)">
-        <div class="modal-content relative w-full max-w-6xl bg-surface rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col">
-            <!-- Шапка модалки -->
-            <div class="flex items-center justify-between p-4 border-b border-white/5 bg-white/5">
-                <div class="flex gap-2">
-                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
-                </div>
-                <h3 id="modalTitle" class="text-sm font-medium text-slate-300">Просмотр</h3>
-                <button onclick="closeModal(event)" class="text-slate-400 hover:text-white transition-colors p-1.5 bg-white/5 rounded-lg hover:bg-white/10">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-            <!-- Картинка модалки -->
-            <div class="p-2 bg-[#1c1c1e] flex items-center justify-center">
-                <img id="modalImage" src="" alt="Скриншот" class="max-w-full max-h-[80vh] object-contain rounded-lg border border-white/5">
-            </div>
-        </div>
+<!-- ============ ШАПКА ============ -->
+<header id="siteHeader">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg class="logo" width="26" height="26" aria-hidden="true"><use href="#wlogo"/></svg>
+      WinTune <span class="ver-pill">v1.3</span>
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a class="nav-link" href="#features" data-i18n="nav.features">Возможности</a>
+      <a class="nav-link" href="#screenshots" data-i18n="nav.screens">Интерфейс</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" id="langRoot">
+        <button class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Выбор языка">
+          <span id="langFlag"></span>
+          <span class="lang-code" id="langCode">RU</span>
+          <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu glass strong" id="langMenu" role="menu" aria-label="Language"></ul>
+      </div>
+      <a class="btn btn-primary btn-sm nav-dl" href="https://github.com/Wtfdreamd123/programma/releases/download/%D0%BF%D0%B2%D0%B0%D1%87%D0%BF%D0%B2%D0%B0%D0%BF%D0%B2%D0%B0/WinTune.exe"
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+        <span data-i18n="nav.download">Скачать</span>
+      </a>
+      <button id="burger" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </div>
+</header>
 
-    <!-- JavaScript Логика -->
-    <script>
-        // --- 1. Словарь локализации ---
-        const translations = {
-            ru: {
-                nav_features: "Возможности",
-                nav_screenshots: "Интерфейс",
-                header_download: "Скачать",
-                hero_badge: "Версия 1.1 уже доступна",
-                hero_title_1: "WinTune —",
-                hero_title_2: "Ультимативная оптимизация",
-                hero_title_3: "Windows 11",
-                hero_subtitle: "Верните контроль над своей системой: отключите телеметрию, ускорьте игры и настройте интерфейс в один клик. Никакого мусора, только чистый C# и безопасность.",
-                hero_btn_download: "Скачать бесплатно (64-bit)",
-                screens_title: "Интуитивный интерфейс",
-                screens_subtitle: "Все настройки разложены по полочкам. Просто, понятно и безопасно.",
-                card1_title: "WinTune — Windows 11 (Система, Обновления, Панель задач)",
-                card2_title: "WinTune — Windows 11 (Приватность, Игры, Дополнительно)",
-                card3_title: "WinTune — Универсальное (Система и Телеметрия софта)",
-                card4_title: "WinTune — Универсальное (Конфиденциальность и Диски)",
-                card5_title: "WinTune — Сеть (Настройка параметров адаптера)",
-                card6_title: "WinTune — Очистка (Удаление кэша, временных файлов и WinSxS)",
-                card7_title: "WinTune — Характеристики (Информация о системе и ПК)",
-                screens_open_btn: "Открыть скриншот",
-                features_title: "Почему выбирают WinTune?",
-                features_subtitle: "Максимум скорости и контроля над Windows 11 без риска для системы.",
-                feat_1_title: "Приватность под замком",
-                feat_1_desc: "Блокируем телеметрию Windows, Edge и стороннего софта. Никакой скрытой слежки и фоновой отправки данных.",
-                feat_2_title: "Игровой буст и низкий пинг",
-                feat_2_desc: "Активируем Game Mode, отключаем лишние службы и тонко настраиваем Wi-Fi/сетевой адаптер для стабильного коннекта.",
-                feat_3_title: "Удобный интерфейс",
-                feat_3_desc: "Возвращаем классическое контекстное меню, привычный проводник и убираем визуальный шум одним кликом.",
-                feat_4_title: "Чистая система без хлама",
-                feat_4_desc: "Безопасно отключаем ненужные компоненты (Xbox Live, печать, факс) и показываем полную сводку о вашем железе.",
-                feat_5_title: "Глубокая очистка в один клик",
-                feat_5_desc: "Освобождайте гигабайты места без риска: удаляйте кэш браузеров (Chrome, Edge, Яндекс), Discord, Steam, шейдеры NVIDIA/AMD, временные файлы и устаревшие обновления WinSxS.",
-                footer_text: "© 2024 WinTune. Разработано для Windows 11. Все права защищены.",
-                toast_title: "WinTune скоро выйдет!",
-                toast_desc: "🚀 WinTune сейчас находится на финальной стадии разработки! Мы дорабатываем функции для вашей безопасности. Программа будет доступна для скачивания совсем скоро. Спасибо за ваш интерес!",
-                modal_default: "Просмотр"
-            },
-            en: {
-                nav_features: "Features",
-                nav_screenshots: "Interface",
-                header_download: "Download",
-                hero_badge: "Version 1.1 is now available",
-                hero_title_1: "WinTune —",
-                hero_title_2: "Ultimate Optimization",
-                hero_title_3: "Windows 11",
-                hero_subtitle: "Take back control of your system: disable telemetry, boost gaming performance, and customize the interface in one click. No bloatware, just clean C# and security.",
-                hero_btn_download: "Download for free (64-bit)",
-                screens_title: "Intuitive Interface",
-                screens_subtitle: "All settings are neatly organized. Simple, clear, and secure.",
-                card1_title: "WinTune — Windows 11 (System, Updates, Taskbar)",
-                card2_title: "WinTune — Windows 11 (Privacy, Games, Advanced)",
-                card3_title: "WinTune — Universal (System & Software Telemetry)",
-                card4_title: "WinTune — Universal (Privacy & Drives)",
-                card5_title: "WinTune — Network (Adapter Settings)",
-                card6_title: "WinTune — Cleanup (Cache, temporary files & WinSxS)",
-                card7_title: "WinTune — Specifications (System & PC Info)",
-                screens_open_btn: "Open screenshot",
-                features_title: "Why choose WinTune?",
-                features_subtitle: "Maximum speed and control over Windows 11 without risking your system.",
-                feat_1_title: "Privacy under lock and key",
-                feat_1_desc: "We block telemetry from Windows, Edge, and third-party software. No hidden tracking or background data sending.",
-                feat_2_title: "Gaming boost and low ping",
-                feat_2_desc: "Enable Game Mode, disable unnecessary services, and fine-tune your Wi-Fi/network adapter for a stable connection.",
-                feat_3_title: "Convenient interface",
-                feat_3_desc: "Restore the classic context menu, familiar File Explorer, and remove visual clutter in one click.",
-                feat_4_title: "Clean system without clutter",
-                feat_4_desc: "Safely disable unnecessary components (Xbox Live, Printing, Fax) and get a full summary of your hardware.",
-                feat_5_title: "Deep cleanup in one click",
-                feat_5_desc: "Free up gigabytes of space safely: clean browser caches (Chrome, Edge, Yandex), Discord, Steam, NVIDIA/AMD shaders, temporary files and outdated WinSxS updates.",
-                footer_text: "© 2024 WinTune. Designed for Windows 11. All rights reserved.",
-                toast_title: "WinTune is coming soon!",
-                toast_desc: "🚀 WinTune is currently in its final stages of development! We are polishing the features for your safety. The program will be available for download very soon. Thank you for your interest!",
-                modal_default: "Preview"
-            },
-            es: {
-                nav_features: "Características",
-                nav_screenshots: "Interfaz",
-                header_download: "Descargar",
-                hero_badge: "La versión 1.1 ya está disponible",
-                hero_title_1: "WinTune —",
-                hero_title_2: "Optimización definitiva",
-                hero_title_3: "Windows 11",
-                hero_subtitle: "Recupera el control de tu sistema: desactiva la telemetría, acelera los juegos y configura la interfaz con un solo clic. Sin bloatware, solo C# limpio y seguridad.",
-                hero_btn_download: "Descargar gratis (64-bit)",
-                screens_title: "Interfaz intuitiva",
-                screens_subtitle: "Todas las configuraciones están perfectamente organizadas. Simple, claro y seguro.",
-                card1_title: "WinTune — Windows 11 (Sistema, Actualizaciones, Barra de tareas)",
-                card2_title: "WinTune — Windows 11 (Privacidad, Juegos, Avanzado)",
-                card3_title: "WinTune — Universal (Sistema y Telemetría de software)",
-                card4_title: "WinTune — Universal (Privacidad y Discos)",
-                card5_title: "WinTune — Red (Configuración del adaptador)",
-                card6_title: "WinTune — Limpieza (Caché, archivos temporales y WinSxS)",
-                card7_title: "WinTune — Especificaciones (Información del sistema y PC)",
-                screens_open_btn: "Abrir captura",
-                features_title: "¿Por qué elegir WinTune?",
-                features_subtitle: "Máxima velocidad y control sobre Windows 11 sin arriesgar tu sistema.",
-                feat_1_title: "Privacidad bajo llave",
-                feat_1_desc: "Bloqueamos la telemetría de Windows, Edge y software de terceros. Sin rastreo oculto ni envío de datos en segundo plano.",
-                feat_2_title: "Impulso para juegos y ping bajo",
-                feat_2_desc: "Activamos el Modo de juego, desactivamos servicios innecesarios y ajustamos finamente el Wi-Fi/adaptador de red para una conexión estable.",
-                feat_3_title: "Interfaz cómoda",
-                feat_3_desc: "Restauramos el menú contextual clásico, el Explorador de siempre y eliminamos el ruido visual con un solo clic.",
-                feat_4_title: "Sistema limpio sin basura",
-                feat_4_desc: "Desactivamos de forma segura componentes innecesarios (Xbox Live, Impresión, Fax) y mostramos un resumen completo de tu hardware.",
-                feat_5_title: "Limpieza profunda con un clic",
-                feat_5_desc: "Libera gigabytes de espacio sin riesgo: limpia cachés de navegadores (Chrome, Edge, Yandex), Discord, Steam, shaders de NVIDIA/AMD, archivos temporales y actualizaciones obsoletas de WinSxS.",
-                footer_text: "© 2024 WinTune. Diseñado para Windows 11. Todos los derechos reservados.",
-                toast_title: "¡WinTune llegará pronto!",
-                toast_desc: "🚀 ¡WinTune se encuentra actualmente en su etapa final de desarrollo! Estamos puliendo las funciones para tu seguridad. El programa estará disponible para descargar muy pronto. ¡Gracias por tu interés!",
-                modal_default: "Vista previa"
-            },
-            de: {
-                nav_features: "Funktionen",
-                nav_screenshots: "Benutzeroberfläche",
-                header_download: "Herunterladen",
-                hero_badge: "Version 1.1 ist jetzt verfügbar",
-                hero_title_1: "WinTune —",
-                hero_title_2: "Ultimative Optimierung",
-                hero_title_3: "Windows 11",
-                hero_subtitle: "Holen Sie sich die Kontrolle über Ihr System zurück: Deaktivieren Sie Telemetrie, beschleunigen Sie Spiele und passen Sie die Benutzeroberfläche mit einem Klick an. Keine Bloatware, nur reines C# und Sicherheit.",
-                hero_btn_download: "Kostenlos herunterladen (64-Bit)",
-                screens_title: "Intuitive Benutzeroberfläche",
-                screens_subtitle: "Alle Einstellungen sind übersichtlich geordnet. Einfach, klar und sicher.",
-                card1_title: "WinTune — Windows 11 (System, Updates, Taskleiste)",
-                card2_title: "WinTune — Windows 11 (Datenschutz, Spiele, Erweitert)",
-                card3_title: "WinTune — Universal (System & Software-Telemetrie)",
-                card4_title: "WinTune — Universal (Datenschutz & Laufwerke)",
-                card5_title: "WinTune — Netzwerk (Adaptereinstellungen)",
-                card6_title: "WinTune — Bereinigung (Cache, temporäre Dateien & WinSxS)",
-                card7_title: "WinTune — Spezifikationen (System- und PC-Informationen)",
-                screens_open_btn: "Screenshot öffnen",
-                features_title: "Warum WinTune wählen?",
-                features_subtitle: "Maximale Geschwindigkeit und Kontrolle über Windows 11 ohne Risiko für Ihr System.",
-                feat_1_title: "Privatsphäre unter Verschluss",
-                feat_1_desc: "Wir blockieren Telemetrie von Windows, Edge und Drittanbieter-Software. Keine versteckte Überwachung und keine Hintergrund-Datenübertragung.",
-                feat_2_title: "Gaming-Boost und niedriger Ping",
-                feat_2_desc: "Aktivieren Sie den Spielmodus, deaktivieren Sie unnötige Dienste und optimieren Sie Wi-Fi/Netzwerkadapter für eine stabile Verbindung.",
-                feat_3_title: "Bequeme Benutzeroberfläche",
-                feat_3_desc: "Wir stellen das klassische Kontextmenü und den vertrauten Datei-Explorer wieder her und entfernen visuelles Durcheinander mit einem Klick.",
-                feat_4_title: "Sauberes System ohne Ballast",
-                feat_4_desc: "Deaktivieren Sie unnötige Komponenten sicher (Xbox Live, Drucken, Fax) und erhalten Sie eine vollständige Übersicht über Ihre Hardware.",
-                feat_5_title: "Tiefenreinigung mit einem Klick",
-                feat_5_desc: "Geben Sie Gigabytes an Speicherplatz sicher frei: Bereinigen Sie Browser-Caches (Chrome, Edge, Yandex), Discord, Steam, NVIDIA/AMD-Shader, temporäre Dateien und veraltete WinSxS-Updates.",
-                footer_text: "© 2024 WinTune. Entwickelt für Windows 11. Alle Rechte vorbehalten.",
-                toast_title: "WinTune kommt bald!",
-                toast_desc: "🚀 WinTune befindet sich derzeit in der finalen Entwicklungsphase! Wir verbessern die Funktionen für Ihre Sicherheit. Das Programm wird in Kürze zum Download verfügbar sein. Vielen Dank für Ihr Interesse!",
-                modal_default: "Vorschau"
-            },
-            fr: {
-                nav_features: "Fonctionnalités",
-                nav_screenshots: "Interface",
-                header_download: "Télécharger",
-                hero_badge: "La version 1.1 est maintenant disponible",
-                hero_title_1: "WinTune —",
-                hero_title_2: "Optimisation ultime",
-                hero_title_3: "Windows 11",
-                hero_subtitle: "Reprenez le contrôle de votre système : désactivez la télémétrie, boostez vos jeux et personnalisez l'interface en un clic. Pas de superflu, juste du C# pur et de la sécurité.",
-                hero_btn_download: "Télécharger gratuitement (64-bit)",
-                screens_title: "Interface intuitive",
-                screens_subtitle: "Tous les paramètres sont bien organisés. Simple, clair et sécurisé.",
-                card1_title: "WinTune — Windows 11 (Système, Mises à jour, Barre des tâches)",
-                card2_title: "WinTune — Windows 11 (Confidentialité, Jeux, Avancé)",
-                card3_title: "WinTune — Universel (Système et Télémétrie des logiciels)",
-                card4_title: "WinTune — Universel (Confidentialité et Disques)",
-                card5_title: "WinTune — Réseau (Paramètres de l'adaptateur)",
-                card6_title: "WinTune — Nettoyage (Cache, fichiers temporaires et WinSxS)",
-                card7_title: "WinTune — Spécifications (Informations système et PC)",
-                screens_open_btn: "Ouvrir la capture",
-                features_title: "Pourquoi choisir WinTune ?",
-                features_subtitle: "Vitesse et contrôle maximaux sur Windows 11 sans risque pour votre système.",
-                feat_1_title: "Confidentialité sous clé",
-                feat_1_desc: "Nous bloquons la télémétrie de Windows, Edge et des logiciels tiers. Aucun suivi caché ni envoi de données en arrière-plan.",
-                feat_2_title: "Boost de jeu et ping bas",
-                feat_2_desc: "Activez le Mode Jeu, désactivez les services inutiles et ajustez finement le Wi-Fi/l'adaptateur réseau pour une connexion stable.",
-                feat_3_title: "Interface pratique",
-                feat_3_desc: "Nous restaurons le menu contextuel classique, l'Explorateur familier et éliminons l'encombrement visuel en un clic.",
-                feat_4_title: "Système propre sans superflu",
-                feat_4_desc: "Désactivez en toute sécurité les composants inutiles (Xbox Live, Impression, Fax) et obtenez un résumé complet de votre matériel.",
-                feat_5_title: "Nettoyage en profondeur en un clic",
-                feat_5_desc: "Libérez des gigaoctets d'espace sans risque : nettoyez les caches des navigateurs (Chrome, Edge, Yandex), Discord, Steam, les shaders NVIDIA/AMD, les fichiers temporaires et les mises à jour WinSxS obsolètes.",
-                footer_text: "© 2024 WinTune. Conçu pour Windows 11. Tous droits réservés.",
-                toast_title: "WinTune arrive bientôt !",
-                toast_desc: "🚀 WinTune est actuellement dans sa phase finale de développement ! Nous peaufinons les fonctionnalités pour votre sécurité. Le programme sera disponible au téléchargement très bientôt. Merci de votre intérêt !",
-                modal_default: "Aperçu"
-            },
-            zh: {
-                nav_features: "核心功能",
-                nav_screenshots: "界面预览",
-                header_download: "下载",
-                hero_badge: "版本 1.1 现已可用",
-                hero_title_1: "WinTune —",
-                hero_title_2: "Windows 11 终极优化工具",
-                hero_title_3: "Windows 11",
-                hero_subtitle: "夺回系统控制权：一键禁用遥测、提升游戏性能并自定义界面。拒绝冗余，只留纯净的 C# 与极致安全。",
-                hero_btn_download: "免费下载 (64-bit)",
-                screens_title: "直观的界面",
-                screens_subtitle: "所有设置分类清晰，简单明了，安全可靠。",
-                card1_title: "WinTune — Windows 11 (系统、更新、任务栏)",
-                card2_title: "WinTune — Windows 11 (隐私、游戏、高级)",
-                card3_title: "WinTune — 通用 (系统与软件遥测)",
-                card4_title: "WinTune — 通用 (隐私与磁盘)",
-                card5_title: "WinTune — 网络 (适配器参数设置)",
-                card6_title: "WinTune — 清理 (缓存、临时文件与 WinSxS)",
-                card7_title: "WinTune — 硬件信息 (系统与PC信息)",
-                screens_open_btn: "查看大图",
-                features_title: "为什么选择 WinTune？",
-                features_subtitle: "在不为系统带来风险的前提下，实现对 Windows 11 的最大速度与控制。",
-                feat_1_title: "隐私牢牢锁定",
-                feat_1_desc: "拦截 Windows、Edge 及第三方软件的遥测数据。杜绝任何隐藏追踪与后台数据上传。",
-                feat_2_title: "游戏加速与低延迟",
-                feat_2_desc: "激活游戏模式，关闭冗余服务，并对 Wi-Fi/网络适配器进行精细调校，实现稳定连接。",
-                feat_3_title: "便捷的界面",
-                feat_3_desc: "一键恢复经典右键菜单、熟悉的资源管理器，并去除视觉干扰。",
-                feat_4_title: "无冗余的纯净系统",
-                feat_4_desc: "安全禁用不必要的组件（Xbox Live、打印、传真），并展示您硬件的完整信息概览。",
-                feat_5_title: "一键深度清理",
-                feat_5_desc: "安全释放数 GB 空间：清理浏览器缓存 (Chrome、Edge、Yandex)、Discord、Steam、NVIDIA/AMD 着色器缓存、临时文件和过时的 WinSxS 更新。",
-                footer_text: "© 2024 WinTune. 专为 Windows 11 打造。保留所有权利。",
-                toast_title: "WinTune 即将发布！",
-                toast_desc: "🚀 WinTune 目前正处于开发的最后阶段！为了您的安全，我们正在进一步完善功能。程序很快就会开放下载。感谢您的关注！",
-                modal_default: "预览"
-            }
-        };
+<!-- Mobile menu -->
+<nav class="m-nav glass strong" id="mNav" aria-label="Мобильная навигация">
+  <a class="m-link" href="#features" data-i18n="nav.features">Возможности</a>
+  <a class="m-link" href="#screenshots" data-i18n="nav.screens">Интерфейс</a>
+  <a class="btn btn-primary" href="https://github.com/Wtfdreamd123/programma/releases/download/%D0%BF%D0%B2%D0%B0%D1%87%D0%BF%D0%B2%D0%B0%D0%BF%D0%B2%D0%B0/WinTune.exe">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+    <span data-i18n="nav.download">Скачать</span>
+  </a>
+</nav>
 
-        let currentLang = 'ru';
+<main>
+  <!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge stage" style="--d:.05s"><i class="pulse"></i><span data-i18n="hero.badge">Версия 1.2 уже доступна</span></span>
+        <h1 class="stage" style="--d:.12s">
+          <span class="hero-t1" data-i18n="hero.t1">WinTune —</span>
+          <span data-i18n="hero.t2">Ультимативная оптимизация</span>
+          <span class="grad-text" data-i18n="hero.t3">Windows 11</span>
+        </h1>
+        <p class="hero-desc stage" style="--d:.2s" data-i18n="hero.desc">Верните контроль над своей системой: отключите телеметрию, ускорьте игры и настройте интерфейс в один клик. Никакого мусора, только чистый C# и безопасность.</p>
+        <div class="cta-row stage" style="--d:.28s">
+          <a class="btn btn-primary" href="https://github.com/Wtfdreamd123/programma/releases/download/%D0%BF%D0%B2%D0%B0%D1%87%D0%BF%D0%B2%D0%B0%D0%BF%D0%B2%D0%B0/WinTune.exe"
+>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+            <span data-i18n="hero.cta">Скачать бесплатно (64-bit)</span>
+          </a>
+          <a class="btn reveal" href="#screenshots">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+            <span data-i18n="hero.cta2">Смотреть интерфейс</span>
+          </a>
+        </div>
+        <div class="meta-row stage" style="--d:.36s">
+          <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.m1">Windows 11 · 64-bit</span></span>
+          <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.m2">Чистый C#</span></span>
+          <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.m3">Бесплатно</span></span>
+        </div>
+      </div>
 
-        // --- 2. Функция смены языка ---
-        function setLanguage(lang) {
-            if (!translations[lang]) return;
-            currentLang = lang;
+      <div class="hero-visual stage" style="--d:.3s">
+        <div class="hero-float">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <button type="button" class="hero-frame glass strong reveal" id="heroFrame" style="--acc:#3b82f6" aria-label="Открыть скриншот: WinTune — Windows 11 (Система, Обновления, Панель задач)">
+            <span class="hf-bar">
+              <svg class="logo" width="16" height="16" aria-hidden="true"><use href="#wlogo"/></svg>
+              <span class="hf-title">WinTune — Windows 11</span>
+              <span class="hf-glyphs" aria-hidden="true">– ▢ ✕</span>
+            </span>
+            <span class="hf-media">
+              <img src="image7.png" alt="WinTune — Windows 11 (Система, Обновления, Панель задач)" />
+              <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+              <span class="hf-sheen" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                }
-            });
+  <!-- ============ ИНТУИТИВНЫЙ ИНТЕРФЕЙС ============ -->
+  <section id="screenshots">
+    <div class="container">
+      <div class="sec-head sr">
+        <div class="kicker" data-i18n="screens.kicker">Интерфейс</div>
+        <h2 data-i18n="screens.title">Интуитивный интерфейс</h2>
+        <p class="sec-desc" data-i18n="screens.desc">Все настройки разложены по полочкам. Просто, понятно и безопасно.</p>
+        <p class="sec-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          <span data-i18n="screens.hint">Нажмите на скриншот, чтобы рассмотреть детали</span>
+        </p>
+      </div>
+      <div class="shots-grid">
 
-            document.getElementById('currentLangText').textContent = lang.toUpperCase();
-            document.getElementById('langMenu').classList.add('hidden');
-        }
+        <figure class="shot-card glass reveal sp7 sr" style="--acc:#3b82f6;--d:0s">
+          <button type="button" class="shot-media">
+            <img src="image.png" alt="WinTune — Windows 11 (Система, Обновления, Панель задач)" decoding="async">
+            <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <figcaption class="shot-bar">
+            <span class="shot-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2.4"/><circle cx="7" cy="16" r="2.4"/></svg></span>
+            <span class="shot-title" data-i18n="shot.1">WinTune — Windows 11 (Система, Обновления, Панель задач)</span>
+            <button type="button" class="btn btn-xs reveal shot-open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="screens.open">Открыть скриншот</span></button>
+          </figcaption>
+        </figure>
 
-        // --- 3. Автоопределение языка при загрузке ---
-        function detectLanguage() {
-            const userLang = navigator.language.slice(0, 2).toLowerCase();
-            if (translations[userLang]) {
-                setLanguage(userLang);
-            } else {
-                setLanguage('en');
-            }
-        }
+        <figure class="shot-card glass reveal sp5 sr" style="--acc:#8b5cf6;--d:.06s">
+          <button type="button" class="shot-media">
+            <img src="image1.png" alt="WinTune — Windows 11 (Приватность, Игры, Дополнительно)" decoding="async">
+            <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <figcaption class="shot-bar">
+            <span class="shot-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/></svg></span>
+            <span class="shot-title" data-i18n="shot.2">WinTune — Windows 11 (Приватность, Игры, Дополнительно)</span>
+            <button type="button" class="btn btn-xs reveal shot-open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="screens.open">Открыть скриншот</span></button>
+          </figcaption>
+        </figure>
 
-        // --- 4. Выпадающий список языков ---
-        const langBtn = document.getElementById('langBtn');
-        const langMenu = document.getElementById('langMenu');
+        <figure class="shot-card glass reveal sp4 sr" style="--acc:#22d3ee;--d:0s">
+          <button type="button" class="shot-media">
+            <img src="image2.png" alt="WinTune — Универсальное (Система и Телеметрия софта)" loading="lazy" decoding="async">
+            <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <figcaption class="shot-bar">
+            <span class="shot-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span>
+            <span class="shot-title" data-i18n="shot.3">WinTune — Универсальное (Система и Телеметрия софта)</span>
+            <button type="button" class="btn btn-xs reveal shot-open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="screens.open">Открыть скриншот</span></button>
+          </figcaption>
+        </figure>
 
-        langBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            langMenu.classList.toggle('hidden');
-        });
+        <figure class="shot-card glass reveal sp4 sr" style="--acc:#34d399;--d:.06s">
+          <button type="button" class="shot-media">
+            <img src="image3.png" alt="WinTune — Универсальное (Конфиденциальность и Диски)" loading="lazy" decoding="async">
+            <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <figcaption class="shot-bar">
+            <span class="shot-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <span class="shot-title" data-i18n="shot.4">WinTune — Универсальное (Конфиденциальность и Диски)</span>
+            <button type="button" class="btn btn-xs reveal shot-open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="screens.open">Открыть скриншот</span></button>
+          </figcaption>
+        </figure>
 
-        document.addEventListener('click', (e) => {
-            if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
-                langMenu.classList.add('hidden');
-            }
-        });
+        <figure class="shot-card glass reveal sp4 sr" style="--acc:#60a5fa;--d:.12s">
+          <button type="button" class="shot-media">
+            <img src="image4.png" alt="WinTune — Сеть (Настройка параметров адаптера)" loading="lazy" decoding="async">
+            <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <figcaption class="shot-bar">
+            <span class="shot-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="shot-title" data-i18n="shot.5">WinTune — Сеть (Настройка параметров адаптера)</span>
+            <button type="button" class="btn btn-xs reveal shot-open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="screens.open">Открыть скриншот</span></button>
+          </figcaption>
+        </figure>
 
-        // --- 5. Инициализация при загрузке ---
-        document.addEventListener("DOMContentLoaded", () => {
-            detectLanguage();
+        <figure class="shot-card glass reveal sp6 sr" style="--acc:#2dd4bf;--d:0s">
+          <button type="button" class="shot-media">
+            <img src="image6.png" alt="WinTune — Очистка (Удаление кэша, временных файлов и WinSxS)" loading="lazy" decoding="async">
+            <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <figcaption class="shot-bar">
+            <span class="shot-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span>
+            <span class="shot-title" data-i18n="shot.6">WinTune — Очистка (Удаление кэша, временных файлов и WinSxS)</span>
+            <button type="button" class="btn btn-xs reveal shot-open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="screens.open">Открыть скриншот</span></button>
+          </figcaption>
+        </figure>
 
-            const reveals = document.querySelectorAll('.reveal');
-            const revealOptions = {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            };
-            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, revealOptions);
+        <figure class="shot-card glass reveal sp6 sr" style="--acc:#a78bfa;--d:.06s">
+          <button type="button" class="shot-media">
+            <img src="image5.png" alt="WinTune — Характеристики (Информация о системе и ПК)" loading="lazy" decoding="async">
+            <span class="zoom-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <figcaption class="shot-bar">
+            <span class="shot-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+            <span class="shot-title" data-i18n="shot.7">WinTune — Характеристики (Информация о системе и ПК)</span>
+            <button type="button" class="btn btn-xs reveal shot-open"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="screens.open">Открыть скриншот</span></button>
+          </figcaption>
+        </figure>
 
-            reveals.forEach(reveal => {
-                revealOnScroll.observe(reveal);
-            });
-        });
+      </div>
+    </div>
+  </section>
 
-        // --- 6. Модальное окно (просмотр скриншотов) ---
-        const modal = document.getElementById('imageModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalImage = document.getElementById('modalImage');
+  <!-- ============ ПОЧЕМУ ВЫБИРАЮТ WINTUNE ============ -->
+  <section id="features">
+    <div class="container">
+      <div class="sec-head sr">
+        <div class="kicker" data-i18n="features.kicker">Возможности</div>
+        <h2 data-i18n="features.title">Почему выбирают WinTune?</h2>
+        <p class="sec-desc" data-i18n="features.desc">Максимум скорости и контроля над Windows 11 без риска для системы.</p>
+      </div>
+      <div class="f-grid">
+        <article class="f-card glass reveal sr" style="--c1:#4f46e5;--c2:#22d3ee;--d:0s">
+          <span class="f-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 14.5v2"/></svg></span>
+          <h3 data-i18n="f1.t">Приватность под замком</h3>
+          <p data-i18n="f1.d">Блокируем телеметрию Windows, Edge и стороннего софта. Никакой скрытой слежки и фоновой отправки данных.</p>
+        </article>
+        <article class="f-card glass reveal sr" style="--c1:#2563eb;--c2:#8b5cf6;--d:.06s">
+          <span class="f-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2L15 14H9l-1.8 2A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.4" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <h3 data-i18n="f2.t">Игровой буст и низкий пинг</h3>
+          <p data-i18n="f2.d">Активируем Game Mode, отключаем лишние службы и тонко настраиваем Wi-Fi/сетевой адаптер для стабильного коннекта.</p>
+        </article>
+        <article class="f-card glass reveal sr" style="--c1:#0ea5e9;--c2:#34d399;--d:.12s">
+          <span class="f-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>
+          <h3 data-i18n="f3.t">Удобный интерфейс</h3>
+          <p data-i18n="f3.d">Возвращаем классическое контекстное меню, привычный проводник и убираем визуальный шум одним кликом.</p>
+        </article>
+        <article class="f-card glass reveal sr" style="--c1:#8b5cf6;--c2:#ec4899;--d:0s">
+          <span class="f-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span>
+          <h3 data-i18n="f4.t">Чистая система без хлама</h3>
+          <p data-i18n="f4.d">Безопасно отключаем ненужные компоненты (Xbox Live, печать, факс) и показываем полную сводку о вашем железе.</p>
+        </article>
+        <article class="f-card f-wide glass reveal sr" style="--c1:#0d9488;--c2:#22d3ee;--d:.06s">
+          <span class="f-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span>
+          <h3 data-i18n="f5.t">Глубокая очистка в один клик</h3>
+          <p data-i18n="f5.d">Освобождайте гигабайты без риска: кэш Telegram Desktop, WhatsApp, MAX, Opera / Opera GX, Mozilla Firefox, Chrome, Edge, Яндекс Браузера, Discord, Steam, Epic Games, Lesta Game Center (Мир танков), qBittorrent / uTorrent, шейдеры NVIDIA/AMD, системные файлы и устаревшие обновления WinSxS.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
 
-        // Глобальный таймер для отложенного закрытия
-        let closeModalTimer = null;
+<!-- ============ ФУТЕР ============ -->
+<footer>
+  <div class="container f-row sr">
+    <div>
+      <div class="f-brand">
+        <svg class="logo" width="22" height="22" aria-hidden="true"><use href="#wlogo"/></svg>
+        WinTune <span class="ver-pill">v1.2</span>
+      </div>
+      <p class="f-copy" data-i18n="footer.text">© 2026 WinTune. Разработано для Windows 11. Все права защищены.</p>
+    </div>
+    <nav class="f-links" aria-label="Footer">
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#screenshots" data-i18n="nav.screens">Интерфейс</a>
+      <a href="https://github.com" data-i18n="nav.download">Скачать</a>
+    </nav>
+  </div>
+</footer>
 
-        function openModal(imageSrc, title) {
-            // Отменяем запланированное закрытие, если оно есть
-            if (closeModalTimer) {
-                clearTimeout(closeModalTimer);
-                closeModalTimer = null;
-            }
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lb-scrim" id="lbScrim"></div>
+  <div class="lb-shell glass strong" id="lbShell" role="dialog" aria-modal="true" aria-label="">
+    <button type="button" class="lb-btn lb-close" id="lbClose" data-i18n-aria="lb.close" aria-label="Закрыть">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <div class="lb-bar">
+      <span class="lb-title" id="lbTitle"></span>
+      <span class="lb-count" id="lbCount"></span>
+      <div class="lb-nav">
+        <button type="button" class="lb-btn" id="lbPrev" data-i18n-aria="lb.prev" aria-label="Предыдущий скриншот">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="lb-btn" id="lbNext" data-i18n-aria="lb.next" aria-label="Следующий скриншот">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
-            // Сначала устанавливаем контент, потом показываем модалку
-            modalImage.src = imageSrc;
-            modalTitle.textContent = title || translations[currentLang]['modal_default'];
+<script>
+(function(){
+'use strict';
+var $ = function(s,c){ return (c||document).querySelector(s); };
+var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
 
-            // Только теперь добавляем класс видимости
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+/* ============================ i18n ============================ */
+var I18N = {
+ru: {
+"meta.title":"WinTune — Ультимативная оптимизация Windows 11",
+"nav.features":"Возможности","nav.screens":"Интерфейс","nav.download":"Скачать","nav.menu":"Меню",
+"lang.label":"Выбор языка",
+"hero.badge":"Версия 1.3 уже доступна","hero.t1":"WinTune —","hero.t2":"Ультимативная оптимизация","hero.t3":"Windows 11",
+"hero.desc":"Верните контроль над своей системой: отключите телеметрию, ускорьте игры и настройте интерфейс в один клик. Никакого мусора, только чистый C# и безопасность.",
+"hero.cta":"Скачать бесплатно (64-bit)","hero.cta2":"Смотреть интерфейс",
+"hero.m1":"Windows 11 · 64-bit","hero.m2":"Чистый C#","hero.m3":"Бесплатно",
+"screens.kicker":"Интерфейс","screens.title":"Интуитивный интерфейс","screens.desc":"Все настройки разложены по полочкам. Просто, понятно и безопасно.",
+"screens.hint":"Нажмите на скриншот, чтобы рассмотреть детали","screens.open":"Открыть скриншот",
+"shot.1":"WinTune — Windows 11 (Система, Обновления, Панель задач)",
+"shot.2":"WinTune — Windows 11 (Приватность, Игры, Дополнительно)",
+"shot.3":"WinTune — Универсальное (Система и Телеметрия софта)",
+"shot.4":"WinTune — Универсальное (Конфиденциальность и Диски)",
+"shot.5":"WinTune — Сеть (Настройка параметров адаптера)",
+"shot.6":"WinTune — Очистка (Удаление кэша, временных файлов и WinSxS)",
+"shot.7":"WinTune — Характеристики (Информация о системе и ПК)",
+"lb.close":"Закрыть","lb.prev":"Предыдущий скриншот","lb.next":"Следующий скриншот",
+"features.kicker":"Возможности","features.title":"Почему выбирают WinTune?","features.desc":"Максимум скорости и контроля над Windows 11 без риска для системы.",
+"f1.t":"Приватность под замком","f1.d":"Блокируем телеметрию Windows, Edge и стороннего софта. Никакой скрытой слежки и фоновой отправки данных.",
+"f2.t":"Игровой буст и низкий пинг","f2.d":"Активируем Game Mode, отключаем лишние службы и тонко настраиваем Wi-Fi/сетевой адаптер для стабильного коннекта.",
+"f3.t":"Удобный интерфейс","f3.d":"Возвращаем классическое контекстное меню, привычный проводник и убираем визуальный шум одним кликом.",
+"f4.t":"Чистая система без хлама","f4.d":"Безопасно отключаем ненужные компоненты (Xbox Live, печать, факс) и показываем полную сводку о вашем железе.",
+"f5.t":"Глубокая очистка в один клик","f5.d":"Освобождайте гигабайты без риска: кэш Telegram Desktop, WhatsApp, MAX, Opera / Opera GX, Mozilla Firefox, Chrome, Edge, Яндекс Браузера, Discord, Steam, Epic Games, Lesta Game Center (Мир танков), qBittorrent / uTorrent, шейдеры NVIDIA/AMD, системные файлы и устаревшие обновления WinSxS.",
+"footer.text":"© 2026 WinTune. Разработано для Windows 11. Все права защищены."
+},
+en: {
+"meta.title":"WinTune — Ultimate Windows 11 optimization",
+"nav.features":"Features","nav.screens":"Interface","nav.download":"Download","nav.menu":"Menu",
+"lang.label":"Change language",
+"hero.badge":"Version 1.2 is now available","hero.t1":"WinTune —","hero.t2":"Ultimate optimization for","hero.t3":"Windows 11",
+"hero.desc":"Take back control of your system: disable telemetry, boost your games and tune the interface in one click. No bloat — just clean C# and safety.",
+"hero.cta":"Download free (64-bit)","hero.cta2":"See the interface",
+"hero.m1":"Windows 11 · 64-bit","hero.m2":"Pure C#","hero.m3":"Free",
+"screens.kicker":"Interface","screens.title":"An intuitive interface","screens.desc":"Every setting is right where you expect it. Simple, clear and safe.",
+"screens.hint":"Click a screenshot to inspect the details","screens.open":"Open screenshot",
+"shot.1":"WinTune — Windows 11 (System, Updates, Taskbar)",
+"shot.2":"WinTune — Windows 11 (Privacy, Games, Advanced)",
+"shot.3":"WinTune — Universal (System & app telemetry)",
+"shot.4":"WinTune — Universal (Privacy & drives)",
+"shot.5":"WinTune — Network (Adapter settings)",
+"shot.6":"WinTune — Cleanup (Cache, temp files & WinSxS)",
+"shot.7":"WinTune — Specs (System & PC info)",
+"lb.close":"Close","lb.prev":"Previous screenshot","lb.next":"Next screenshot",
+"features.kicker":"Features","features.title":"Why choose WinTune?","features.desc":"Maximum speed and control over Windows 11 with zero risk to your system.",
+"f1.t":"Privacy under lock","f1.d":"We block telemetry from Windows, Edge and third-party apps. No hidden tracking, no background data uploads.",
+"f2.t":"Game boost & low ping","f2.d":"Enable Game Mode, disable unnecessary services and fine-tune your Wi-Fi/network adapter for a stable connection.",
+"f3.t":"A comfortable interface","f3.d":"Bring back the classic context menu and the familiar Explorer, and remove visual noise in one click.",
+"f4.t":"A clean system, no clutter","f4.d":"Safely disable unneeded components (Xbox Live, printing, fax) and get a full overview of your hardware.",
+"f5.t":"Deep cleanup in one click","f5.d":"Free up gigabytes without risk: cache of Telegram Desktop, WhatsApp, MAX, Opera / Opera GX, Mozilla Firefox, Chrome, Edge, Yandex Browser, Discord, Steam, Epic Games, Lesta Game Center (Мир танков), qBittorrent / uTorrent, NVIDIA/AMD shaders, system files and outdated WinSxS updates.",
+"footer.text":"© 2026 WinTune. Built for Windows 11. All rights reserved."
+},
+es: {
+"meta.title":"WinTune — Optimización definitiva para Windows 11",
+"nav.features":"Funciones","nav.screens":"Interfaz","nav.download":"Descargar","nav.menu":"Menú",
+"lang.label":"Cambiar idioma",
+"hero.badge":"La versión 1.2 ya está disponible","hero.t1":"WinTune —","hero.t2":"Optimización definitiva para","hero.t3":"Windows 11",
+"hero.desc":"Recupera el control de tu sistema: desactiva la telemetría, acelera los juegos y ajusta la interfaz con un clic. Sin basura: solo C# puro y seguridad.",
+"hero.cta":"Descargar gratis (64 bits)","hero.cta2":"Ver la interfaz",
+"hero.m1":"Windows 11 · 64 bits","hero.m2":"C# puro","hero.m3":"Gratis",
+"screens.kicker":"Interfaz","screens.title":"Una interfaz intuitiva","screens.desc":"Cada ajuste está en su sitio. Simple, claro y seguro.",
+"screens.hint":"Haz clic en una captura para ver los detalles","screens.open":"Abrir captura",
+"shot.1":"WinTune — Windows 11 (Sistema, Actualizaciones, Barra de tareas)",
+"shot.2":"WinTune — Windows 11 (Privacidad, Juegos, Avanzado)",
+"shot.3":"WinTune — Universal (Sistema y telemetría de apps)",
+"shot.4":"WinTune — Universal (Privacidad y unidades)",
+"shot.5":"WinTune — Red (Ajustes del adaptador)",
+"shot.6":"WinTune — Limpieza (Caché, archivos temporales y WinSxS)",
+"shot.7":"WinTune — Especificaciones (Información del sistema y del PC)",
+"lb.close":"Cerrar","lb.prev":"Captura anterior","lb.next":"Captura siguiente",
+"features.kicker":"Funciones","features.title":"¿Por qué elegir WinTune?","features.desc":"Máxima velocidad y control sobre Windows 11 sin riesgo para el sistema.",
+"f1.t":"Privacidad bajo llave","f1.d":"Bloqueamos la telemetría de Windows, Edge y apps de terceros. Sin espionaje oculto ni envío de datos en segundo plano.",
+"f2.t":"Impulso gaming y ping bajo","f2.d":"Activamos el Modo juego, desactivamos servicios innecesarios y afinamos el Wi-Fi/adaptador de red para una conexión estable.",
+"f3.t":"Interfaz cómoda","f3.d":"Recupera el menú contextual clásico y el explorador de siempre, y elimina el ruido visual con un clic.",
+"f4.t":"Sistema limpio, sin basura","f4.d":"Desactiva de forma segura componentes innecesarios (Xbox Live, impresión, fax) y consulta un resumen completo de tu hardware.",
+"f5.t":"Limpieza profunda con un clic","f5.d":"Libera gigas sin riesgo: caché de Telegram Desktop, WhatsApp, MAX, Opera / Opera GX, Mozilla Firefox, Chrome, Edge, Yandex Browser, Discord, Steam, Epic Games, Lesta Game Center (Мир танков), qBittorrent / uTorrent, shaders de NVIDIA/AMD, archivos del sistema y actualizaciones obsoletas de WinSxS.",
+"footer.text":"© 2026 WinTune. Diseñado para Windows 11. Todos los derechos reservados."
+},
+de: {
+"meta.title":"WinTune — Ultimative Optimierung für Windows 11",
+"nav.features":"Funktionen","nav.screens":"Oberfläche","nav.download":"Download","nav.menu":"Menü",
+"lang.label":"Sprache ändern",
+"hero.badge":"Version 1.2 ist jetzt verfügbar","hero.t1":"WinTune —","hero.t2":"Ultimative Optimierung für","hero.t3":"Windows 11",
+"hero.desc":"Holen Sie sich die Kontrolle über Ihr System zurück: Telemetrie abschalten, Spiele beschleunigen und die Oberfläche mit einem Klick anpassen. Kein Ballast — nur sauberes C# und Sicherheit.",
+"hero.cta":"Kostenlos herunterladen (64-Bit)","hero.cta2":"Oberfläche ansehen",
+"hero.m1":"Windows 11 · 64-Bit","hero.m2":"Reines C#","hero.m3":"Kostenlos",
+"screens.kicker":"Oberfläche","screens.title":"Eine intuitive Oberfläche","screens.desc":"Jede Einstellung genau dort, wo man sie erwartet. Einfach, übersichtlich und sicher.",
+"screens.hint":"Klicken Sie auf einen Screenshot, um Details zu sehen","screens.open":"Screenshot öffnen",
+"shot.1":"WinTune — Windows 11 (System, Updates, Taskleiste)",
+"shot.2":"WinTune — Windows 11 (Datenschutz, Spiele, Erweitert)",
+"shot.3":"WinTune — Universell (System & App-Telemetrie)",
+"shot.4":"WinTune — Universell (Datenschutz & Laufwerke)",
+"shot.5":"WinTune — Netzwerk (Adaptereinstellungen)",
+"shot.6":"WinTune — Bereinigung (Cache, temporäre Dateien & WinSxS)",
+"shot.7":"WinTune — Systemdaten (System- & PC-Infos)",
+"lb.close":"Schließen","lb.prev":"Vorheriger Screenshot","lb.next":"Nächster Screenshot",
+"features.kicker":"Funktionen","features.title":"Warum WinTune?","features.desc":"Maximale Geschwindigkeit und Kontrolle über Windows 11 — ohne Risiko für Ihr System.",
+"f1.t":"Privatsphäre unter Verschluss","f1.d":"Wir blockieren die Telemetrie von Windows, Edge und Drittanbieter-Apps. Kein verstecktes Tracking, keine Datenübertragung im Hintergrund.",
+"f2.t":"Game-Boost & niedriger Ping","f2.d":"Spielmodus aktivieren, unnötige Dienste abschalten und WLAN/Netzwerkadapter fein abstimmen — für eine stabile Verbindung.",
+"f3.t":"Komfortable Oberfläche","f3.d":"Klassisches Kontextmenü und gewohnter Explorer zurück — visueller Lärm verschwindet mit einem Klick.",
+"f4.t":"Sauberes System ohne Ballast","f4.d":"Unnötige Komponenten (Xbox Live, Drucken, Fax) sicher deaktivieren und eine vollständige Übersicht über Ihre Hardware erhalten.",
+"f5.t":"Tiefenreinigung mit einem Klick","f5.d":"Gigabytes risikofrei freigeben: Cache von Telegram Desktop, WhatsApp, MAX, Opera / Opera GX, Mozilla Firefox, Chrome, Edge, Yandex Browser, Discord, Steam, Epic Games, Lesta Game Center (Мир танков), qBittorrent / uTorrent, NVIDIA/AMD-Shader, Systemdateien und veraltete WinSxS-Updates.",
+"footer.text":"© 2026 WinTune. Entwickelt für Windows 11. Alle Rechte vorbehalten."
+},
+fr: {
+"meta.title":"WinTune — Optimisation ultime pour Windows 11",
+"nav.features":"Fonctionnalités","nav.screens":"Interface","nav.download":"Télécharger","nav.menu":"Menu",
+"lang.label":"Changer de langue",
+"hero.badge":"La version 1.2 est disponible","hero.t1":"WinTune —","hero.t2":"Optimisation ultime pour","hero.t3":"Windows 11",
+"hero.desc":"Reprenez le contrôle de votre système : désactivez la télémétrie, boostez vos jeux et personnalisez l'interface en un clic. Aucun superflu — juste du C# pur et de la sécurité.",
+"hero.cta":"Télécharger gratuitement (64 bits)","hero.cta2":"Voir l'interface",
+"hero.m1":"Windows 11 · 64 bits","hero.m2":"C# pur","hero.m3":"Gratuit",
+"screens.kicker":"Interface","screens.title":"Une interface intuitive","screens.desc":"Chaque réglage à sa place. Simple, clair et sûr.",
+"screens.hint":"Cliquez sur une capture pour voir les détails","screens.open":"Ouvrir la capture",
+"shot.1":"WinTune — Windows 11 (Système, Mises à jour, Barre des tâches)",
+"shot.2":"WinTune — Windows 11 (Confidentialité, Jeux, Avancé)",
+"shot.3":"WinTune — Universel (Système et télémétrie des apps)",
+"shot.4":"WinTune — Universel (Confidentialité et disques)",
+"shot.5":"WinTune — Réseau (Paramètres de la carte)",
+"shot.6":"WinTune — Nettoyage (Cache, fichiers temporaires et WinSxS)",
+"shot.7":"WinTune — Caractéristiques (Infos système et PC)",
+"lb.close":"Fermer","lb.prev":"Capture précédente","lb.next":"Capture suivante",
+"features.kicker":"Fonctionnalités","features.title":"Pourquoi choisir WinTune ?","features.desc":"Un maximum de vitesse et de contrôle sur Windows 11, sans risque pour le système.",
+"f1.t":"Confidentialité verrouillée","f1.d":"Nous bloquons la télémétrie de Windows, Edge et des apps tierces. Aucun espionnage caché, aucun envoi de données en arrière-plan.",
+"f2.t":"Boost gaming et ping bas","f2.d":"Activez le Mode jeu, désactivez les services superflus et affinez le Wi-Fi/la carte réseau pour une connexion stable.",
+"f3.t":"Interface confortable","f3.d":"Retrouvez le menu contextuel classique et l'explorateur familier, et supprimez le bruit visuel en un clic.",
+"f4.t":"Système propre, sans encombre","f4.d":"Désactivez en toute sécurité les composants inutiles (Xbox Live, impression, fax) et obtenez un aperçu complet de votre matériel.",
+"f5.t":"Nettoyage en profondeur en un clic","f5.d":"Libérez des gigaoctets sans risque : cache de Telegram Desktop, WhatsApp, MAX, Opera / Opera GX, Mozilla Firefox, Chrome, Edge, Yandex Browser, Discord, Steam, Epic Games, Lesta Game Center (Мир танков), qBittorrent / uTorrent, shaders NVIDIA/AMD, fichiers système et anciennes mises à jour WinSxS.",
+"footer.text":"© 2026 WinTune. Conçu pour Windows 11. Tous droits réservés."
+},
+zh: {
+"meta.title":"WinTune — Windows 11 终极优化",
+"nav.features":"功能","nav.screens":"界面","nav.download":"下载","nav.menu":"菜单",
+"lang.label":"切换语言",
+"hero.badge":"1.2 版本现已发布","hero.t1":"WinTune —","hero.t2":"终极优化","hero.t3":"Windows 11",
+"hero.desc":"重新掌控你的系统：一键关闭遥测、加速游戏、定制界面。没有臃肿垃圾，只有纯净的 C# 与安全。",
+"hero.cta":"免费下载（64 位）","hero.cta2":"查看界面",
+"hero.m1":"Windows 11 · 64 位","hero.m2":"纯 C#","hero.m3":"免费",
+"screens.kicker":"界面","screens.title":"直观的界面","screens.desc":"所有设置各就各位。简单、清晰、安全。",
+"screens.hint":"点击截图查看细节","screens.open":"打开截图",
+"shot.1":"WinTune — Windows 11（系统、更新、任务栏）",
+"shot.2":"WinTune — Windows 11（隐私、游戏、高级）",
+"shot.3":"WinTune — 通用（系统与软件遥测）",
+"shot.4":"WinTune — 通用（隐私与磁盘）",
+"shot.5":"WinTune — 网络（适配器设置）",
+"shot.6":"WinTune — 清理（缓存、临时文件与 WinSxS）",
+"shot.7":"WinTune — 配置（系统与电脑信息）",
+"lb.close":"关闭","lb.prev":"上一张截图","lb.next":"下一张截图",
+"features.kicker":"功能","features.title":"为什么选择 WinTune？","features.desc":"在零系统风险的前提下，让 Windows 11 的速度与掌控力最大化。",
+"f1.t":"隐私上锁","f1.d":"拦截 Windows、Edge 及第三方软件的遥测。没有隐藏监视，没有后台数据上传。",
+"f2.t":"游戏加速与低延迟","f2.d":"开启游戏模式，关闭多余服务，精细调校 Wi-Fi/网卡，连接更稳定。",
+"f3.t":"顺手的界面","f3.d":"一键找回经典右键菜单与熟悉的资源管理器，去除视觉噪音。",
+"f4.t":"干净系统，告别臃肿","f4.d":"安全停用无用组件（Xbox Live、打印、传真），并查看完整的硬件概览。",
+"f5.t":"一键深度清理","f5.d":"安心释放数 GB 空间：Telegram Desktop、WhatsApp、MAX、Opera / Opera GX、Mozilla Firefox、Chrome、Edge、Yandex 浏览器、Discord、Steam、Epic Games、Lesta Game Center（Мир танков）、qBittorrent / uTorrent 的缓存，NVIDIA/AMD 着色器、系统文件与过时的 WinSxS 更新。",
+"footer.text":"© 2026 WinTune。专为 Windows 11 打造。保留所有权利。"
+}
+};
 
-        function closeModal(e) {
-            if (e.target === modal || e.target.closest('button')) {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
+var FLAGS = {
+ru:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="4.67" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039A6"/><rect y="9.33" width="20" height="4.67" fill="#D52B1E"/></svg>',
+en:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.1"/><rect x="8.4" width="3.2" height="14" fill="#fff"/><rect y="5.4" width="20" height="3.2" fill="#fff"/><rect x="9.15" width="1.7" height="14" fill="#C8102E"/><rect y="6.15" width="20" height="1.7" fill="#C8102E"/></svg>',
+es:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/></svg>',
+de:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="4.67" fill="#000"/><rect y="4.67" width="20" height="4.67" fill="#DD0000"/><rect y="9.33" width="20" height="4.67" fill="#FFCE00"/></svg>',
+fr:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="6.67" height="14" fill="#0055A4"/><rect x="6.67" width="6.67" height="14" fill="#fff"/><rect x="13.33" width="6.67" height="14" fill="#EF4135"/></svg>',
+zh:'<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#DE2910"/><polygon points="4.2,1.6 4.9,3.3 6.7,3.4 5.3,4.5 5.8,6.2 4.2,5.2 2.6,6.2 3.1,4.5 1.7,3.4 3.5,3.3" fill="#FFDE00"/><circle cx="8.4" cy="1.8" r=".55" fill="#FFDE00"/><circle cx="9.7" cy="3.3" r=".55" fill="#FFDE00"/><circle cx="9.7" cy="5.2" r=".55" fill="#FFDE00"/><circle cx="8.4" cy="6.6" r=".55" fill="#FFDE00"/></svg>'
+};
+var LANGS = [
+{code:'ru', name:'Русский'},
+{code:'en', name:'English'},
+{code:'es', name:'Español'},
+{code:'de', name:'Deutsch'},
+{code:'fr', name:'Français'},
+{code:'zh', name:'中文'}
+];
 
-                // Отложенная очистка изображения через 300мс (для плавности анимации)
-                closeModalTimer = setTimeout(() => {
-                    modalImage.src = '';
-                    closeModalTimer = null;
-                }, 300);
-            }
-        }
+var lang = 'ru';
+try { var saved = localStorage.getItem('wintune-lang'); if (saved && I18N[saved]) lang = saved; } catch(e){}
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.ru[k] || k; }
 
-        // --- 7. Прямое скачивание программы ---
-        const downloadUrl = "https://github.com/Wtfdreamd123/programma/releases/download/%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0/WinTune.exe";
+/* ============================ DOM refs ============================ */
+var header = $('#siteHeader'), progress = $('#scrollProgress');
+var burger = $('#burger'), mNav = $('#mNav');
+var langRoot = $('#langRoot'), langBtn = $('#langBtn'), langFlag = $('#langFlag'), langCode = $('#langCode'), langMenu = $('#langMenu');
+var heroFrame = $('#heroFrame');
+var lightbox = $('#lightbox'), lbShell = $('#lbShell'), lbMedia = $('#lbMedia'), lbTitle = $('#lbTitle'),
+    lbCount = $('#lbCount'), lbPrev = $('#lbPrev'), lbNext = $('#lbNext'), lbClose = $('#lbClose');
 
-        document.querySelectorAll('.download-trigger').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                window.location.href = downloadUrl;
-            });
-        });
-    </script>
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* ============================ Media + fallback ============================ */
+var FW_ROWS = [
+  {w:62, w2:30, on:true},
+  {w:48, w2:38, on:false},
+  {w:70, w2:22, on:true},
+  {w:40, w2:44, on:false}
+];
+function buildFallback(idx, iconSvg){
+  var fb = document.createElement('div');
+  fb.className = 'shot-fallback';
+  fb.setAttribute('aria-hidden','true');
+  var rows = '';
+  for (var r = 0; r < 4; r++){
+    var cfg = FW_ROWS[(r + idx) % 4];
+    rows += '<div class="fw-row"><b class="fw-dot"></b>' +
+      '<span class="fw-line" style="--w:' + cfg.w + '%"></span>' +
+      '<span class="fw-line sm" style="--w2:' + cfg.w2 + '%"></span>' +
+      '<span class="fw-tgl' + (cfg.on ? ' on' : '') + '"></span></div>';
+  }
+  fb.innerHTML =
+    '<div class="fw"><div class="fw-bar">' +
+    '<svg class="logo" aria-hidden="true"><use href="#wlogo"/></svg>' +
+    '<span class="fw-name">WinTune</span><span class="fw-glyphs">– ▢ ✕</span></div>' +
+    '<div class="fw-main"><div class="fw-side"><i class="on"></i><i></i><i></i><i></i><i></i></div>' +
+    '<div class="fw-rows">' + rows + '</div></div></div>' +
+    '<div class="fw-mark">' + (iconSvg || '') + '</div>';
+  return fb;
+}
+function attachMedia(container, img, idx, iconSvg){
+  var fb = buildFallback(idx, iconSvg);
+  container.insertBefore(fb, container.firstChild);
+  var st = {img:img, fb:fb, ok:false};
+  var ok = function(){ st.ok = true; img.classList.add('loaded'); };
+  var fail = function(){ st.ok = false; if (img.parentNode) img.parentNode.removeChild(img); st.img = null; };
+  if (img.complete) { img.naturalWidth > 0 ? ok() : fail(); }
+  else {
+    img.addEventListener('load', ok, {once:true});
+    img.addEventListener('error', fail, {once:true});
+  }
+  return st;
+}
+
+var cards = $$('.shot-card').map(function(el, i){
+  var mediaBtn = $('.shot-media', el);
+  var img = $('img', mediaBtn);
+  var ico = $('.shot-ico svg', el);
+  var st = attachMedia(mediaBtn, img, i, ico ? ico.outerHTML : '');
+  st.el = el; st.mediaBtn = mediaBtn;
+  mediaBtn.addEventListener('click', function(){ openLb(i); });
+  $('.shot-open', el).addEventListener('click', function(){ openLb(i); });
+  return st;
+});
+
+var heroIco = $('.shot-ico svg', cards[0].el);
+var heroState = attachMedia($('.hf-media', heroFrame), $('img', heroFrame), 0, heroIco ? heroIco.outerHTML : '');
+heroFrame.addEventListener('click', function(){ openLb(0); });
+
+/* ============================ Language ============================ */
+function buildLangMenu(){
+  langMenu.innerHTML = LANGS.map(function(l){
+    return '<li role="none"><button type="button" role="menuitemradio" data-lang="' + l.code + '" aria-checked="false">' +
+      FLAGS[l.code] + '<span>' + l.name + '</span>' +
+      '<span class="lcode">' + l.code.toUpperCase() + '</span>' +
+      '<svg class="lcheck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>' +
+      '</button></li>';
+  }).join('');
+}
+function updateLangUI(){
+  var cur = LANGS.filter(function(l){ return l.code === lang; })[0] || LANGS[0];
+  langFlag.innerHTML = FLAGS[cur.code];
+  langCode.textContent = cur.code.toUpperCase();
+  $$('button[data-lang]', langMenu).forEach(function(b){
+    b.setAttribute('aria-checked', b.dataset.lang === lang ? 'true' : 'false');
+  });
+}
+function applyLang(){
+  document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : lang;
+  document.title = t('meta.title');
+  $$('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+  $$('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  cards.forEach(function(c, i){
+    var cap = t('shot.' + (i + 1));
+    if (c.img) c.img.alt = cap;
+    c.mediaBtn.setAttribute('aria-label', t('screens.open') + ': ' + cap);
+  });
+  if (heroState.img) heroState.img.alt = t('shot.1');
+  heroFrame.setAttribute('aria-label', t('screens.open') + ': ' + t('shot.1'));
+  updateLangUI();
+  if (lb.open) renderLbCaption();
+  try { localStorage.setItem('wintune-lang', lang); } catch(e){}
+}
+function openLang(){ langRoot.classList.add('open'); langBtn.setAttribute('aria-expanded','true'); }
+function closeLang(){ langRoot.classList.remove('open'); langBtn.setAttribute('aria-expanded','false'); }
+langBtn.addEventListener('click', function(){
+  langRoot.classList.contains('open') ? closeLang() : openLang();
+});
+langBtn.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowDown'){ e.preventDefault(); openLang(); var f = $('button', langMenu); if (f) f.focus(); }
+});
+langMenu.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-lang]');
+  if (!b) return;
+  lang = b.dataset.lang;
+  applyLang();
+  closeLang();
+  langBtn.focus();
+});
+langMenu.addEventListener('keydown', function(e){
+  var items = $$('button', langMenu);
+  var i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  else if (e.key === 'Escape'){ closeLang(); langBtn.focus(); }
+});
+
+/* ============================ Mobile nav ============================ */
+function closeMobile(){ mNav.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+burger.addEventListener('click', function(){
+  var open = mNav.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+$$('.m-link', mNav).forEach(function(a){ a.addEventListener('click', closeMobile); });
+
+document.addEventListener('pointerdown', function(e){
+  if (!e.target.closest('#langRoot')) closeLang();
+  if (!e.target.closest('#mNav') && !e.target.closest('#burger')) closeMobile();
+});
+
+/* ============================ Scroll: header, progress, spy ============================ */
+var ticking = false;
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(function(){
+    ticking = false;
+    var y = window.scrollY || 0;
+    header.classList.toggle('scrolled', y > 8);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(y / h, 1) : 0) + ')';
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll, {passive:true});
+
+var navLinks = $$('.nav-link');
+var spy = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (!en.isIntersecting) return;
+    var id = en.target.id;
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  });
+}, {rootMargin:'-35% 0px -55% 0px', threshold:0});
+['top','screenshots','features'].forEach(function(id){
+  var s = document.getElementById(id);
+  if (s) spy.observe(s);
+});
+
+/* ============================ Reveal Highlight (spotlight) ============================ */
+$$('.reveal').forEach(function(el){
+  var b = document.createElement('i');
+  b.className = 'rv-border';
+  b.setAttribute('aria-hidden','true');
+  el.appendChild(b);
+});
+document.addEventListener('pointermove', function(e){
+  var el = e.target.closest ? e.target.closest('.reveal') : null;
+  if (!el) return;
+  var r = el.getBoundingClientRect();
+  el.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--mouse-y', (e.clientY - r.top) + 'px');
+}, {passive:true});
+
+/* ============================ 3D tilt ============================ */
+function addTilt(el, maxX, maxY, scale){
+  var raf = 0, px = 0, py = 0, hovering = false;
+  el.addEventListener('pointerenter', function(){ hovering = true; el.classList.add('tilting'); });
+  el.addEventListener('pointermove', function(e){
+    var r = el.getBoundingClientRect();
+    px = (e.clientX - r.left) / r.width - .5;
+    py = (e.clientY - r.top) / r.height - .5;
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      if (!hovering) return;
+      el.style.transform = 'perspective(1100px) rotateX(' + (-py * maxX).toFixed(2) + 'deg) rotateY(' + (px * maxY).toFixed(2) + 'deg) scale(' + scale + ')';
+    });
+  });
+  el.addEventListener('pointerleave', function(){
+    hovering = false;
+    el.classList.remove('tilting');
+    el.style.transform = '';
+  });
+}
+if (finePointer && !reduced){
+  cards.forEach(function(c){ addTilt(c.el, 7, 9, 1.02); });
+  addTilt(heroFrame, 4, 5, 1.01);
+}
+
+/* ============================ Scroll reveal ============================ */
+var srEls = $$('.sr');
+if (reduced || !('IntersectionObserver' in window)){
+  srEls.forEach(function(el){ el.classList.add('in'); });
+} else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  srEls.forEach(function(el){ io.observe(el); });
+}
+
+/* ============================ Lightbox ============================ */
+var lb = {open:false, i:0, lastFocus:null};
+function fallbackWrap(c){
+  var w = document.createElement('div');
+  w.className = 'lb-fallback';
+  w.appendChild(c.fb.cloneNode(true));
+  return w;
+}
+function renderLbCaption(){
+  var cap = t('shot.' + (lb.i + 1));
+  lbTitle.textContent = cap;
+  lbCount.textContent = (lb.i + 1) + ' / ' + cards.length;
+  lbShell.setAttribute('aria-label', cap);
+}
+function renderLb(){
+  var c = cards[lb.i];
+  lbMedia.replaceChildren();
+  if (c.ok && c.img){
+    var im = c.img.cloneNode();
+    im.classList.add('loaded');
+    im.removeAttribute('loading');
+    im.draggable = false;
+    im.addEventListener('error', function(){ lbMedia.replaceChildren(fallbackWrap(c)); }, {once:true});
+    lbMedia.appendChild(im);
+  } else {
+    lbMedia.appendChild(fallbackWrap(c));
+  }
+  renderLbCaption();
+}
+function openLb(i){
+  lb.i = i; lb.open = true;
+  lb.lastFocus = document.activeElement;
+  renderLb();
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.classList.add('lb-open');
+  lbClose.focus();
+}
+function closeLb(){
+  lb.open = false;
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
+  document.body.classList.remove('lb-open');
+  if (lb.lastFocus && lb.lastFocus.focus) lb.lastFocus.focus();
+}
+function navLb(d){
+  lb.i = (lb.i + d + cards.length) % cards.length;
+  renderLb();
+}
+lbClose.addEventListener('click', closeLb);
+lbPrev.addEventListener('click', function(){ navLb(-1); });
+lbNext.addEventListener('click', function(){ navLb(1); });
+lightbox.addEventListener('click', function(e){
+  if (e.target === lightbox || e.target === $('#lbScrim')) closeLb();
+});
+document.addEventListener('keydown', function(e){
+  if (lb.open){
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight') navLb(1);
+    else if (e.key === 'ArrowLeft') navLb(-1);
+    else if (e.key === 'Tab'){
+      var f = $$('button', lbShell);
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      var next = e.shiftKey ? (i - 1 + f.length) % f.length : (i + 1) % f.length;
+      f[next].focus();
+    }
+    return;
+  }
+  if (e.key === 'Escape'){ closeLang(); closeMobile(); }
+});
+var touchX = null;
+lbMedia.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+lbMedia.addEventListener('touchend', function(e){
+  if (touchX === null) return;
+  var dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 45) navLb(dx < 0 ? 1 : -1);
+}, {passive:true});
+
+/* ============================ Init ============================ */
+buildLangMenu();
+applyLang();
+onScroll();
+var heroPreview = document.querySelector('img[src="image7.png"]');
+if (heroPreview && heroPreview.parentElement) {
+  heroPreview.parentElement.addEventListener('click', function(e) {
+    e.stopPropagation();
+    openLb(0);
+    var lbImg = lbMedia.querySelector('img');
+    if (lbImg) lbImg.src = 'image7.png';
+  }, true);
+}
+})();
+</script>
 </body>
 </html>
